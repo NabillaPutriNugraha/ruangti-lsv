@@ -6,10 +6,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Prodi') — RuangTI</title>
 
-    {{-- Google Fonts: Plus Jakarta Sans --}}
+    {{-- Google Fonts: Quicksand & Plus Jakarta Sans --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 
     {{-- Bootstrap 5.3 & Bootstrap Icons via CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -55,15 +55,18 @@
                     Menu Utama
                 </div>
                 <nav class="nav flex-column ruangti-sidebar-nav">
-                    <a class="nav-link @yield('nav_verifikasi')" href="#">
+                    <a class="nav-link @yield('nav_verifikasi')"
+                       href="{{ \Illuminate\Support\Facades\Route::has('admin.bookings.index') ? route('admin.bookings.index') : url('/preview-admin') }}">
                         <i class="bi bi-clipboard-check"></i>
                         <span>Antrean Verifikasi</span>
                     </a>
-                    <a class="nav-link @yield('nav_kelola_ruangan')" href="#">
+                    <a class="nav-link @yield('nav_kelola_ruangan')"
+                       href="{{ \Illuminate\Support\Facades\Route::has('admin.facilities.index') ? route('admin.facilities.index') : url('/preview-admin/facilities') }}">
                         <i class="bi bi-door-open"></i>
                         <span>Kelola Ruangan</span>
                     </a>
-                    <a class="nav-link @yield('nav_kelola_pengguna')" href="#">
+                    <a class="nav-link @yield('nav_kelola_pengguna')"
+                       href="{{ \Illuminate\Support\Facades\Route::has('admin.users.index') ? route('admin.users.index') : url('/preview-admin/users') }}">
                         <i class="bi bi-people"></i>
                         <span>Kelola Pengguna</span>
                     </a>
@@ -102,7 +105,9 @@
             </header>
 
             <main class="flex-grow-1 p-3 p-md-4">
-                @include('components.alert')
+                @unless (\Illuminate\Support\Facades\View::hasSection('custom_alert'))
+                    @include('components.alert')
+                @endunless
                 @yield('content')
             </main>
 

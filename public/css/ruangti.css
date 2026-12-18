@@ -1,53 +1,76 @@
 :root {
-    --ruangti-primary: #9D2A5C;
-    --ruangti-primary-light: #B8326B;
-    --ruangti-primary-hover: #7E1F49;
-    --ruangti-primary-soft: #F9EBF1;
-    --ruangti-bg: #FDF7F9;
+    /* Palet Soft Pastel Pink Aesthetic & Deep Rose High-Contrast */
+    --ruangti-primary: #E85D96;
+    --ruangti-primary-light: #FF8FB8;
+    --ruangti-primary-bright: #FF9EC2;
+    --ruangti-primary-hover: #F06AA1;
+    --ruangti-primary-soft: #FFE8F1;
+    --ruangti-primary-softer: #FFF2F7;
+
+    --ruangti-bg-top: #FFF9FB;
+    --ruangti-bg-bottom: #FFF0F6;
     --ruangti-surface: #FFFFFF;
-    --ruangti-border: #F1DCE5;
-    --ruangti-text: #2D1F26;
-    --ruangti-muted: #6E5963;
-    --ruangti-sidebar-width: 260px;
+    --ruangti-input-bg: #FFFDFE;
+    --ruangti-border: rgba(255, 182, 210, 0.35);
+    --ruangti-border-input: #F7D6E4;
 
-    /* Soft layered pink-tinted shadows */
-    --ruangti-shadow-card:
-        0 2px 6px rgba(157, 42, 92, 0.04),
-        0 10px 24px -6px rgba(157, 42, 92, 0.09);
-    --ruangti-shadow-card-hover:
-        0 6px 14px rgba(157, 42, 92, 0.07),
-        0 16px 32px -8px rgba(157, 42, 92, 0.14);
-    --ruangti-shadow-btn:
-        0 2px 6px rgba(157, 42, 92, 0.22),
-        0 8px 18px -6px rgba(157, 42, 92, 0.34);
-    --ruangti-shadow-btn-hover:
-        0 4px 10px rgba(126, 31, 73, 0.26),
-        0 12px 24px -6px rgba(157, 42, 92, 0.4);
-    --ruangti-shadow-nav:
-        0 2px 8px rgba(157, 42, 92, 0.04),
-        0 8px 20px -10px rgba(157, 42, 92, 0.1);
-    --ruangti-shadow-sidebar:
-        4px 0 20px -6px rgba(157, 42, 92, 0.08);
+    /* Kontras tajam untuk layar proyektor */
+    --ruangti-heading: #6B2145;
+    --ruangti-text: #4A3540;
+    --ruangti-muted: #8C6D7B;
+    --ruangti-sidebar-width: 268px;
 
-    /* Override warna utama Bootstrap 5 */
-    --bs-primary: #9D2A5C;
-    --bs-primary-rgb: 157, 42, 92;
-    --bs-link-color: #9D2A5C;
-    --bs-link-hover-color: #7E1F49;
+    /* Glossy-Pill & Soft-3D Shadows */
+    --ruangti-shadow-card: 0 10px 30px rgba(232, 93, 150, 0.08);
+    --ruangti-shadow-card-hover: 0 16px 36px rgba(232, 93, 150, 0.13);
+    --ruangti-shadow-pill:
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        0 8px 20px rgba(232, 93, 150, 0.25);
+    --ruangti-shadow-pill-hover:
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        0 12px 24px rgba(232, 93, 150, 0.32);
+    --ruangti-shadow-icon:
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        0 6px 14px rgba(232, 93, 150, 0.14);
+    --ruangti-shadow-nav: 0 6px 24px rgba(232, 93, 150, 0.06);
+    --ruangti-shadow-sidebar: 6px 0 28px rgba(232, 93, 150, 0.06);
+
+    /* Override variabel Bootstrap 5 */
+    --bs-primary: #E85D96;
+    --bs-primary-rgb: 232, 93, 150;
+    --bs-body-color: #4A3540;
+    --bs-secondary-color: #8C6D7B;
+    --bs-link-color: #C93B77;
+    --bs-link-hover-color: #6B2145;
 }
 
 body {
-    background-color: var(--ruangti-bg);
+    background: linear-gradient(180deg, var(--ruangti-bg-top) 0%, var(--ruangti-bg-bottom) 100%);
+    background-attachment: fixed;
     color: var(--ruangti-text);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     min-height: 100vh;
+}
+
+/* Tipografi Heading Quicksand yang lembut & tajam */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.ruangti-heading,
+.navbar-brand {
+    font-family: 'Quicksand', 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ruangti-heading);
+    letter-spacing: -0.01em;
+}
+
+.text-muted {
+    color: var(--ruangti-muted) !important;
 }
 
 /* ===== Animasi Fade-In-Up Ringan ===== */
 @keyframes ruangtiFadeInUp {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
     }
     to {
         opacity: 1;
@@ -69,36 +92,56 @@ main,
 
 /* ===== Brand & Accent Helpers ===== */
 .text-ruangti {
-    color: var(--ruangti-primary) !important;
+    color: var(--ruangti-heading) !important;
 }
 
 .bg-ruangti {
-    background-color: var(--ruangti-primary) !important;
+    background: linear-gradient(135deg, var(--ruangti-primary-light) 0%, var(--ruangti-primary) 100%) !important;
+    color: #FFFFFF !important;
 }
 
 .bg-ruangti-soft {
     background-color: var(--ruangti-primary-soft) !important;
-    color: var(--ruangti-primary) !important;
+    color: var(--ruangti-heading) !important;
 }
 
-.ruangti-brand-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
-    color: #FFFFFF;
+/* Kotak Ikon Glossy Pastel Pink */
+.ruangti-brand-icon,
+.ruangti-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFE0EC 0%, #FFC2DA 100%);
+    color: #B32864;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px -2px rgba(157, 42, 92, 0.32);
+    box-shadow: var(--ruangti-shadow-icon);
     transition: all 0.2s ease;
 }
 
-/* ===== Buttons ===== */
+.ruangti-stat-icon-mint {
+    background: linear-gradient(135deg, #DFF8EC 0%, #BCEFD8 100%);
+    color: #1A754E;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        0 6px 14px rgba(26, 117, 78, 0.12);
+}
+
+.ruangti-stat-icon-lavender {
+    background: linear-gradient(135deg, #F1ECFA 0%, #DFD4F2 100%);
+    color: #5F5470;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        0 6px 14px rgba(95, 84, 112, 0.12);
+}
+
+/* ===== Buttons (Glossy Pill Soft-3D) ===== */
 .btn {
-    border-radius: 10px;
+    border-radius: 999px;
+    font-weight: 600;
     transition: all 0.2s ease;
 }
 
@@ -107,7 +150,7 @@ main,
 }
 
 .btn:active {
-    transform: scale(0.98) !important;
+    transform: scale(0.97) !important;
 }
 
 .btn-ruangti,
@@ -119,51 +162,54 @@ main,
     --bs-btn-hover-bg: var(--ruangti-primary-hover);
     --bs-btn-hover-border-color: transparent;
     --bs-btn-active-color: #FFFFFF;
-    --bs-btn-active-bg: var(--ruangti-primary-hover);
+    --bs-btn-active-bg: var(--ruangti-primary);
     --bs-btn-active-border-color: transparent;
-    --bs-btn-disabled-bg: var(--ruangti-primary);
+    --bs-btn-disabled-bg: var(--ruangti-primary-light);
     --bs-btn-disabled-border-color: transparent;
-    background-image: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
-    border-color: transparent;
-    box-shadow: var(--ruangti-shadow-btn);
-    font-weight: 600;
+    background: linear-gradient(135deg, #FF8FB8 0%, #E85D96 100%);
+    border: none;
+    box-shadow: var(--ruangti-shadow-pill);
 }
 
 .btn-ruangti:hover,
 .btn-primary:hover {
-    background-image: linear-gradient(135deg, var(--ruangti-primary-hover) 0%, var(--ruangti-primary) 100%);
-    box-shadow: var(--ruangti-shadow-btn-hover);
+    background: linear-gradient(135deg, #FF9EC2 0%, #F06AA1 100%);
+    box-shadow: var(--ruangti-shadow-pill-hover);
+    color: #FFFFFF;
 }
 
 .btn-ruangti:active,
 .btn-primary:active {
-    box-shadow: 0 2px 6px rgba(126, 31, 73, 0.28);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.4),
+        0 4px 12px rgba(232, 93, 150, 0.22);
 }
 
 .btn-outline-ruangti {
-    --bs-btn-color: var(--ruangti-primary);
-    --bs-btn-border-color: var(--ruangti-border);
+    --bs-btn-color: #B32864;
+    --bs-btn-border-color: #F7D6E4;
     --bs-btn-hover-color: #FFFFFF;
-    --bs-btn-hover-bg: var(--ruangti-primary);
-    --bs-btn-hover-border-color: var(--ruangti-primary);
+    --bs-btn-hover-bg: #E85D96;
+    --bs-btn-hover-border-color: transparent;
     --bs-btn-active-color: #FFFFFF;
-    --bs-btn-active-bg: var(--ruangti-primary-hover);
-    --bs-btn-active-border-color: var(--ruangti-primary-hover);
+    --bs-btn-active-bg: #E85D96;
+    --bs-btn-active-border-color: transparent;
     background-color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(157, 42, 92, 0.06);
-    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(232, 93, 150, 0.08);
 }
 
 .btn-outline-ruangti:hover {
-    box-shadow: var(--ruangti-shadow-btn);
+    background: linear-gradient(135deg, #FF8FB8 0%, #E85D96 100%);
+    border-color: transparent;
+    box-shadow: var(--ruangti-shadow-pill);
 }
 
-/* ===== Cards & Surfaces (Elevated Soft 3D) ===== */
+/* ===== Cards & Surfaces (Airy Super-Rounded) ===== */
 .card,
 .ruangti-card {
     background-color: var(--ruangti-surface);
     border: 1px solid var(--ruangti-border);
-    border-radius: 16px;
+    border-radius: 22px;
     box-shadow: var(--ruangti-shadow-card);
     transition: all 0.2s ease;
 }
@@ -177,27 +223,154 @@ main,
 .ruangti-card .card-header {
     background-color: transparent;
     border-bottom: 1px solid var(--ruangti-border);
-    padding: 1.15rem 1.4rem;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
 }
 
 .ruangti-card .card-body {
-    padding: 1.4rem;
+    padding: 1.45rem 1.5rem;
 }
 
-/* ===== Form Controls ===== */
+/* ===== Soft Pastel Banner Header (CSS Bubble Decoration) ===== */
+.ruangti-soft-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFE4EF 0%, #FFD1E4 100%);
+    border: 1px solid rgba(255, 182, 210, 0.55);
+    border-radius: 20px;
+    padding: 1.15rem 1.4rem;
+    color: var(--ruangti-text);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        0 10px 26px rgba(232, 93, 150, 0.1);
+}
+
+.ruangti-soft-banner::before,
+.ruangti-soft-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ruangti-soft-banner::before {
+    width: 150px;
+    height: 150px;
+    top: -65px;
+    right: -35px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+.ruangti-soft-banner::after {
+    width: 110px;
+    height: 110px;
+    bottom: -55px;
+    right: 95px;
+    background: radial-gradient(circle, rgba(255, 143, 184, 0.35) 0%, rgba(255, 143, 184, 0) 72%);
+}
+
+.ruangti-soft-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Form Controls & Search Bar ===== */
 .form-control,
 .form-select {
-    border-radius: 10px;
-    border-color: var(--ruangti-border);
+    border-radius: 14px;
+    background-color: var(--ruangti-input-bg);
+    border: 1px solid var(--ruangti-border-input);
+    color: var(--ruangti-text);
     transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #B295A3;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--ruangti-primary);
-    box-shadow: 0 0 0 0.22rem rgba(157, 42, 92, 0.14);
+    background-color: #FFFFFF;
+    border-color: var(--ruangti-primary-light);
+    box-shadow: 0 0 0 4px rgba(255, 143, 184, 0.2);
+}
+
+.input-group .input-group-text {
+    border-radius: 14px 0 0 14px;
+    background-color: var(--ruangti-input-bg);
+    border-color: var(--ruangti-border-input);
+    color: var(--ruangti-muted);
+}
+
+.input-group .form-control {
+    border-radius: 0 14px 14px 0;
+}
+
+/* ===== Tables & Pastel Pill Badges ===== */
+.table {
+    --bs-table-color: var(--ruangti-text);
+    --bs-table-hover-bg: #FFF8FB;
+    --bs-table-border-color: rgba(247, 214, 228, 0.65);
+}
+
+.table thead th {
+    background-color: #FFF2F7 !important;
+    color: var(--ruangti-heading) !important;
+    font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    border-bottom: 1px solid #F7D6E4;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.table thead th:first-child {
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+.table thead th:last-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.badge-pastel {
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.42rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    letter-spacing: 0.01em;
+}
+
+.badge-pastel-aktif {
+    background-color: #E2F7EE;
+    color: #1A754E;
+    border: 1px solid #BFEAD7;
+}
+
+.badge-pastel-nonaktif {
+    background-color: #EFEBF5;
+    color: #5F5470;
+    border: 1px solid #DFD7EB;
+}
+
+.badge-pastel-admin {
+    background-color: #FFE0EC;
+    color: #A8245B;
+    border: 1px solid #FFC2DA;
+}
+
+.badge-pastel-mahasiswa {
+    background-color: #FFF0F6;
+    color: #8C3A60;
+    border: 1px solid #F7D6E4;
 }
 
 /* ===== Guest Layout ===== */
@@ -207,7 +380,10 @@ main,
     flex-direction: column;
     justify-content: center;
     padding: 2rem 1rem;
-    background: radial-gradient(circle at top right, #F7E1EB 0%, var(--ruangti-bg) 48%, #FFFFFF 100%);
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 194, 218, 0.45) 0%, rgba(255, 194, 218, 0) 45%),
+        radial-gradient(circle at 12% 85%, rgba(255, 224, 236, 0.55) 0%, rgba(255, 224, 236, 0) 45%),
+        linear-gradient(180deg, var(--ruangti-bg-top) 0%, var(--ruangti-bg-bottom) 100%);
 }
 
 .ruangti-guest-card {
@@ -217,56 +393,56 @@ main,
 
 /* ===== Mahasiswa Top Navbar ===== */
 .ruangti-navbar {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--ruangti-border);
     box-shadow: var(--ruangti-shadow-nav);
 }
 
 .ruangti-navbar .nav-link {
     color: var(--ruangti-muted);
-    font-weight: 500;
-    padding: 0.5rem 0.95rem;
-    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
     transition: all 0.2s ease;
 }
 
 .ruangti-navbar .nav-link:hover {
-    color: var(--ruangti-primary);
+    color: var(--ruangti-heading);
     background-color: var(--ruangti-primary-soft);
     transform: translateY(-1px);
 }
 
 .ruangti-navbar .nav-link.active {
-    color: var(--ruangti-primary);
-    background-color: var(--ruangti-primary-soft);
-    font-weight: 600;
-    box-shadow: inset 0 0 0 1px rgba(157, 42, 92, 0.12);
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #FF8FB8 0%, #E85D96 100%);
+    box-shadow: var(--ruangti-shadow-pill);
 }
 
 .ruangti-user-pill {
-    background-color: var(--ruangti-bg);
-    border: 1px solid var(--ruangti-border);
+    background-color: #FFF6FA;
+    border: 1px solid #F7D6E4;
     border-radius: 999px;
-    padding: 0.35rem 0.85rem;
+    padding: 0.38rem 0.9rem;
     font-size: 0.875rem;
-    color: var(--ruangti-text);
+    color: var(--ruangti-heading);
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    box-shadow: 0 2px 6px rgba(157, 42, 92, 0.04);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(232, 93, 150, 0.06);
 }
 
 /* ===== Admin Sidebar & Topbar Layout ===== */
 .ruangti-admin-shell {
     min-height: 100vh;
     display: flex;
-    background-color: var(--ruangti-bg);
+    background: transparent;
 }
 
 .ruangti-sidebar {
     width: var(--ruangti-sidebar-width);
-    background-color: var(--ruangti-surface);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
     border-right: 1px solid var(--ruangti-border);
     box-shadow: var(--ruangti-shadow-sidebar);
     flex-shrink: 0;
@@ -286,31 +462,35 @@ main,
 
 .ruangti-sidebar-nav .nav-link {
     color: var(--ruangti-muted);
-    font-weight: 500;
-    padding: 0.7rem 0.95rem;
-    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.72rem 1.05rem;
+    border-radius: 999px;
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
     transition: all 0.2s ease;
 }
 
 .ruangti-sidebar-nav .nav-link:hover {
-    color: var(--ruangti-primary);
+    color: var(--ruangti-heading);
     background-color: var(--ruangti-primary-soft);
-    transform: translateX(2px);
+    transform: translateX(3px);
 }
 
 .ruangti-sidebar-nav .nav-link.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
-    box-shadow: 0 4px 12px -2px rgba(157, 42, 92, 0.32);
-    font-weight: 600;
+    background: linear-gradient(135deg, #FF8FB8 0%, #E85D96 100%);
+    box-shadow: var(--ruangti-shadow-pill);
 }
 
 .ruangti-sidebar-nav .nav-link.active:hover {
-    transform: none;
+    background: linear-gradient(135deg, #FF9EC2 0%, #F06AA1 100%);
+    transform: translateY(-2px);
+}
+
+.ruangti-sidebar-nav .nav-link.active:active {
+    transform: scale(0.97);
 }
 
 .ruangti-admin-main {
@@ -321,25 +501,26 @@ main,
 }
 
 .ruangti-topbar {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--ruangti-border);
     box-shadow: var(--ruangti-shadow-nav);
-    min-height: 66px;
-    padding: 0.75rem 1.25rem;
+    min-height: 68px;
+    padding: 0.75rem 1.4rem;
 }
 
 /* ===== Alerts ===== */
 .ruangti-alert {
-    border-radius: 14px;
+    border-radius: 18px;
     border-width: 1px;
-    box-shadow: 0 4px 14px -4px rgba(157, 42, 92, 0.08);
+    box-shadow: 0 8px 20px rgba(232, 93, 150, 0.08);
     transition: all 0.2s ease;
 }
 
 /* ===== Footer ===== */
 .ruangti-footer {
     border-top: 1px solid var(--ruangti-border);
+    background-color: rgba(255, 255, 255, 0.75) !important;
     color: var(--ruangti-muted);
     font-size: 0.85rem;
 }
