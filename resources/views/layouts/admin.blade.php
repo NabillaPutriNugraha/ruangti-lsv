@@ -56,7 +56,7 @@
                 </div>
                 <nav class="nav flex-column ruangti-sidebar-nav">
                     <a class="nav-link @yield('nav_verifikasi')"
-                       href="{{ \Illuminate\Support\Facades\Route::has('admin.bookings.index') ? route('admin.bookings.index') : url('/preview-admin') }}">
+                       href="{{ \Illuminate\Support\Facades\Route::has('admin.bookings.index') ? route('admin.bookings.index') : url('/preview-admin/verifikasi') }}">
                         <i class="bi bi-clipboard-check"></i>
                         <span>Antrean Verifikasi</span>
                     </a>
@@ -119,6 +119,8 @@
             </footer>
         </div>
     </div>
+
+    @stack('modals')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')

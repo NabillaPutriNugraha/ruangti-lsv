@@ -74,13 +74,13 @@ h1, h2, h3, h4, h5, h6,
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
     }
 }
 
 main,
 .ruangti-guest-card {
-    animation: ruangtiFadeInUp 0.35s ease both;
+    animation: ruangtiFadeInUp 0.35s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
