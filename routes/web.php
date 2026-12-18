@@ -144,3 +144,135 @@ Route::get('/preview-admin/users/edit', function () {
 
     return view('admin.users.edit', compact('user'));
 });
+
+/*
+|--------------------------------------------------------------------------
+| Preview Sementara UI Admin Antrean Verifikasi Peminjaman
+|--------------------------------------------------------------------------
+*/
+Route::get('/preview-admin/verifikasi', function (\Illuminate\Http\Request $request) {
+    $facilities = collect([
+        (object) ['id' => 1, 'nama' => 'Lab Pemrograman 1', 'lokasi' => 'Gedung Kuliah 2, Lantai 2'],
+        (object) ['id' => 2, 'nama' => 'Lab Jaringan & Sistem Virtual', 'lokasi' => 'Gedung Kuliah 2, Lantai 3'],
+        (object) ['id' => 3, 'nama' => 'Ruang Seminar TI', 'lokasi' => 'Gedung Dekanat FT, Lantai 1'],
+        (object) ['id' => 4, 'nama' => 'Ruang Diskusi Prodi TI', 'lokasi' => 'Gedung Prodi TI, Lantai 1'],
+    ]);
+
+    $allBookings = collect([
+        (object) [
+            'id' => 101,
+            'facility_id' => 3,
+            'user' => (object) ['name' => 'Nabilla Putri Nugraha', 'nim_nip' => '2310817220001'],
+            'facility' => $facilities[2],
+            'jenis' => 'acara',
+            'nama_kegiatan' => 'Seminar Nasional Teknologi Informasi HMTI',
+            'waktu_mulai' => '2026-12-21 08:30:00',
+            'waktu_selesai' => '2026-12-21 12:00:00',
+            'jumlah_peserta' => 75,
+            'status' => 'diajukan',
+            'surat_path' => '#contoh-surat-acara.pdf',
+            'alasan_penolakan' => null,
+            'verifier' => null,
+            'verified_at' => null,
+        ],
+        (object) [
+            'id' => 102,
+            'facility_id' => 1,
+            'user' => (object) ['name' => 'Reni Amelia', 'nim_nip' => '2310817220002'],
+            'facility' => $facilities[0],
+            'jenis' => 'kelas',
+            'nama_kegiatan' => 'Kelas Pengganti Layanan dan Sistem Virtual',
+            'waktu_mulai' => '2026-12-21 13:30:00',
+            'waktu_selesai' => '2026-12-21 15:30:00',
+            'jumlah_peserta' => 36,
+            'status' => 'diajukan',
+            'surat_path' => null,
+            'alasan_penolakan' => null,
+            'verifier' => null,
+            'verified_at' => null,
+        ],
+        (object) [
+            'id' => 103,
+            'facility_id' => 2,
+            'user' => (object) ['name' => 'Rika Nurhaliza', 'nim_nip' => '2310817220003'],
+            'facility' => $facilities[1],
+            'jenis' => 'acara',
+            'nama_kegiatan' => 'Workshop Docker & Virtualisasi Mahasiswa TI',
+            'waktu_mulai' => '2026-12-20 09:00:00',
+            'waktu_selesai' => '2026-12-20 12:00:00',
+            'jumlah_peserta' => 30,
+            'status' => 'disetujui',
+            'surat_path' => '#contoh-surat-workshop.pdf',
+            'alasan_penolakan' => null,
+            'verifier' => (object) ['name' => 'Admin Prodi TI'],
+            'verified_at' => '2026-12-18 09:15:00',
+        ],
+        (object) [
+            'id' => 104,
+            'facility_id' => 3,
+            'user' => (object) ['name' => 'Dhea Amanda', 'nim_nip' => '2310817220004'],
+            'facility' => $facilities[2],
+            'jenis' => 'acara',
+            'nama_kegiatan' => 'Rapat Kerja Kepanitiaan Dies Natalis',
+            'waktu_mulai' => '2026-12-19 14:00:00',
+            'waktu_selesai' => '2026-12-19 17:00:00',
+            'jumlah_peserta' => 45,
+            'status' => 'ditolak',
+            'surat_path' => '#contoh-surat-raker.pdf',
+            'alasan_penolakan' => 'Bentrok dengan jadwal kegiatan prodi',
+            'verifier' => (object) ['name' => 'Admin Prodi TI'],
+            'verified_at' => '2026-12-18 10:05:00',
+        ],
+        (object) [
+            'id' => 105,
+            'facility_id' => 4,
+            'user' => (object) ['name' => 'Nazla Rahmawati', 'nim_nip' => '2310817220005'],
+            'facility' => $facilities[3],
+            'jenis' => 'kelas',
+            'nama_kegiatan' => 'Diskusi Kelompok Proyek UAS LSV',
+            'waktu_mulai' => '2026-12-17 10:00:00',
+            'waktu_selesai' => '2026-12-17 12:00:00',
+            'jumlah_peserta' => 12,
+            'status' => 'selesai',
+            'surat_path' => null,
+            'alasan_penolakan' => null,
+            'verifier' => (object) ['name' => 'Admin Prodi TI'],
+            'verified_at' => '2026-12-16 14:20:00',
+        ],
+    ]);
+
+    $counts = [
+        'diajukan' => $allBookings->where('status', 'diajukan')->count(),
+        'disetujui' => $allBookings->where('status', 'disetujui')->count(),
+        'ditolak' => $allBookings->where('status', 'ditolak')->count(),
+        'selesai' => $allBookings->where('status', 'selesai')->count(),
+    ];
+
+    $bookings = $allBookings;
+
+    if ($request->filled('search')) {
+        $keyword = mb_strtolower($request->string('search'));
+        $bookings = $bookings->filter(function ($item) use ($keyword) {
+            return str_contains(mb_strtolower($item->user->name), $keyword)
+                || str_contains(mb_strtolower($item->user->nim_nip), $keyword)
+                || str_contains(mb_strtolower($item->nama_kegiatan), $keyword);
+        })->values();
+    }
+
+    if ($request->filled('status')) {
+        $bookings = $bookings->where('status', $request->string('status')->toString())->values();
+    }
+
+    if ($request->filled('facility_id')) {
+        $bookings = $bookings->where('facility_id', (int) $request->input('facility_id'))->values();
+    }
+
+    if ($request->filled('tanggal')) {
+        $tanggal = $request->string('tanggal')->toString();
+        $bookings = $bookings->filter(function ($item) use ($tanggal) {
+            return str_starts_with($item->waktu_mulai, $tanggal);
+        })->values();
+    }
+
+    return view('admin.bookings.index', compact('bookings', 'facilities', 'counts'));
+});
