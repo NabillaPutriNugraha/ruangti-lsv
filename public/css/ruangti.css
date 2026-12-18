@@ -1,0 +1,345 @@
+:root {
+    --ruangti-primary: #9D2A5C;
+    --ruangti-primary-light: #B8326B;
+    --ruangti-primary-hover: #7E1F49;
+    --ruangti-primary-soft: #F9EBF1;
+    --ruangti-bg: #FDF7F9;
+    --ruangti-surface: #FFFFFF;
+    --ruangti-border: #F1DCE5;
+    --ruangti-text: #2D1F26;
+    --ruangti-muted: #6E5963;
+    --ruangti-sidebar-width: 260px;
+
+    /* Soft layered pink-tinted shadows */
+    --ruangti-shadow-card:
+        0 2px 6px rgba(157, 42, 92, 0.04),
+        0 10px 24px -6px rgba(157, 42, 92, 0.09);
+    --ruangti-shadow-card-hover:
+        0 6px 14px rgba(157, 42, 92, 0.07),
+        0 16px 32px -8px rgba(157, 42, 92, 0.14);
+    --ruangti-shadow-btn:
+        0 2px 6px rgba(157, 42, 92, 0.22),
+        0 8px 18px -6px rgba(157, 42, 92, 0.34);
+    --ruangti-shadow-btn-hover:
+        0 4px 10px rgba(126, 31, 73, 0.26),
+        0 12px 24px -6px rgba(157, 42, 92, 0.4);
+    --ruangti-shadow-nav:
+        0 2px 8px rgba(157, 42, 92, 0.04),
+        0 8px 20px -10px rgba(157, 42, 92, 0.1);
+    --ruangti-shadow-sidebar:
+        4px 0 20px -6px rgba(157, 42, 92, 0.08);
+
+    /* Override warna utama Bootstrap 5 */
+    --bs-primary: #9D2A5C;
+    --bs-primary-rgb: 157, 42, 92;
+    --bs-link-color: #9D2A5C;
+    --bs-link-hover-color: #7E1F49;
+}
+
+body {
+    background-color: var(--ruangti-bg);
+    color: var(--ruangti-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+}
+
+/* ===== Animasi Fade-In-Up Ringan ===== */
+@keyframes ruangtiFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main,
+.ruangti-guest-card {
+    animation: ruangtiFadeInUp 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main,
+    .ruangti-guest-card {
+        animation: none;
+    }
+}
+
+/* ===== Brand & Accent Helpers ===== */
+.text-ruangti {
+    color: var(--ruangti-primary) !important;
+}
+
+.bg-ruangti {
+    background-color: var(--ruangti-primary) !important;
+}
+
+.bg-ruangti-soft {
+    background-color: var(--ruangti-primary-soft) !important;
+    color: var(--ruangti-primary) !important;
+}
+
+.ruangti-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px -2px rgba(157, 42, 92, 0.32);
+    transition: all 0.2s ease;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.98) !important;
+}
+
+.btn-ruangti,
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--ruangti-primary);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ruangti-primary-hover);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ruangti-primary-hover);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-bg: var(--ruangti-primary);
+    --bs-btn-disabled-border-color: transparent;
+    background-image: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
+    border-color: transparent;
+    box-shadow: var(--ruangti-shadow-btn);
+    font-weight: 600;
+}
+
+.btn-ruangti:hover,
+.btn-primary:hover {
+    background-image: linear-gradient(135deg, var(--ruangti-primary-hover) 0%, var(--ruangti-primary) 100%);
+    box-shadow: var(--ruangti-shadow-btn-hover);
+}
+
+.btn-ruangti:active,
+.btn-primary:active {
+    box-shadow: 0 2px 6px rgba(126, 31, 73, 0.28);
+}
+
+.btn-outline-ruangti {
+    --bs-btn-color: var(--ruangti-primary);
+    --bs-btn-border-color: var(--ruangti-border);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ruangti-primary);
+    --bs-btn-hover-border-color: var(--ruangti-primary);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ruangti-primary-hover);
+    --bs-btn-active-border-color: var(--ruangti-primary-hover);
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(157, 42, 92, 0.06);
+    font-weight: 500;
+}
+
+.btn-outline-ruangti:hover {
+    box-shadow: var(--ruangti-shadow-btn);
+}
+
+/* ===== Cards & Surfaces (Elevated Soft 3D) ===== */
+.card,
+.ruangti-card {
+    background-color: var(--ruangti-surface);
+    border: 1px solid var(--ruangti-border);
+    border-radius: 16px;
+    box-shadow: var(--ruangti-shadow-card);
+    transition: all 0.2s ease;
+}
+
+.card:hover,
+.ruangti-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ruangti-shadow-card-hover);
+}
+
+.ruangti-card .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--ruangti-border);
+    padding: 1.15rem 1.4rem;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.ruangti-card .card-body {
+    padding: 1.4rem;
+}
+
+/* ===== Form Controls ===== */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: var(--ruangti-border);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ruangti-primary);
+    box-shadow: 0 0 0 0.22rem rgba(157, 42, 92, 0.14);
+}
+
+/* ===== Guest Layout ===== */
+.ruangti-guest-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: radial-gradient(circle at top right, #F7E1EB 0%, var(--ruangti-bg) 48%, #FFFFFF 100%);
+}
+
+.ruangti-guest-card {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* ===== Mahasiswa Top Navbar ===== */
+.ruangti-navbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--ruangti-border);
+    box-shadow: var(--ruangti-shadow-nav);
+}
+
+.ruangti-navbar .nav-link {
+    color: var(--ruangti-muted);
+    font-weight: 500;
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.ruangti-navbar .nav-link:hover {
+    color: var(--ruangti-primary);
+    background-color: var(--ruangti-primary-soft);
+    transform: translateY(-1px);
+}
+
+.ruangti-navbar .nav-link.active {
+    color: var(--ruangti-primary);
+    background-color: var(--ruangti-primary-soft);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(157, 42, 92, 0.12);
+}
+
+.ruangti-user-pill {
+    background-color: var(--ruangti-bg);
+    border: 1px solid var(--ruangti-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--ruangti-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    box-shadow: 0 2px 6px rgba(157, 42, 92, 0.04);
+}
+
+/* ===== Admin Sidebar & Topbar Layout ===== */
+.ruangti-admin-shell {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--ruangti-bg);
+}
+
+.ruangti-sidebar {
+    width: var(--ruangti-sidebar-width);
+    background-color: var(--ruangti-surface);
+    border-right: 1px solid var(--ruangti-border);
+    box-shadow: var(--ruangti-shadow-sidebar);
+    flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+    .ruangti-sidebar.offcanvas-lg {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transform: none;
+        visibility: visible !important;
+    }
+}
+
+.ruangti-sidebar-nav .nav-link {
+    color: var(--ruangti-muted);
+    font-weight: 500;
+    padding: 0.7rem 0.95rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.3rem;
+    transition: all 0.2s ease;
+}
+
+.ruangti-sidebar-nav .nav-link:hover {
+    color: var(--ruangti-primary);
+    background-color: var(--ruangti-primary-soft);
+    transform: translateX(2px);
+}
+
+.ruangti-sidebar-nav .nav-link.active {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--ruangti-primary) 0%, var(--ruangti-primary-light) 100%);
+    box-shadow: 0 4px 12px -2px rgba(157, 42, 92, 0.32);
+    font-weight: 600;
+}
+
+.ruangti-sidebar-nav .nav-link.active:hover {
+    transform: none;
+}
+
+.ruangti-admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ruangti-topbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--ruangti-border);
+    box-shadow: var(--ruangti-shadow-nav);
+    min-height: 66px;
+    padding: 0.75rem 1.25rem;
+}
+
+/* ===== Alerts ===== */
+.ruangti-alert {
+    border-radius: 14px;
+    border-width: 1px;
+    box-shadow: 0 4px 14px -4px rgba(157, 42, 92, 0.08);
+    transition: all 0.2s ease;
+}
+
+/* ===== Footer ===== */
+.ruangti-footer {
+    border-top: 1px solid var(--ruangti-border);
+    color: var(--ruangti-muted);
+    font-size: 0.85rem;
+}
