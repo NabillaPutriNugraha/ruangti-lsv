@@ -2,11 +2,24 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
+    use HasFactory;
+
+    public const STATUS_DIAJUKAN = 'diajukan';
+
+    public const STATUS_DISETUJUI = 'disetujui';
+
+    public const STATUS_DITOLAK = 'ditolak';
+
+    public const STATUS_DIBATALKAN = 'dibatalkan';
+
+    public const STATUS_SELESAI = 'selesai';
+
     protected $fillable = [
         'user_id', 'facility_id', 'jenis', 'nama_kegiatan',
         'waktu_mulai', 'waktu_selesai', 'jumlah_peserta', 'surat_path',

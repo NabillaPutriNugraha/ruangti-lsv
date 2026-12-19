@@ -25,4 +25,10 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
         ];
     }
+
+    /** Akun admin prodi. */
+    public function admin(): static
+    {
+        return $this->state(fn () => ['role' => 'admin_prodi']);
+    }
 }

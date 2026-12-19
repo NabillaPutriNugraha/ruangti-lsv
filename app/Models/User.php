@@ -13,6 +13,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_MAHASISWA = 'mahasiswa';
+
+    public const ROLE_ADMIN = 'admin_prodi';
+
+    public const ROLES = [self::ROLE_MAHASISWA, self::ROLE_ADMIN];
+
     protected $fillable = ['name', 'nim_nip', 'email', 'password', 'role'];
 
     protected $hidden = ['password', 'remember_token'];
@@ -34,5 +40,16 @@ class User extends Authenticatable
     public function verifiedBookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'verified_by');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    /** Akun yang punya riwayat pengajuan/verifikasi tidak boleh dihapus (FK RESTRICT). */
+    public function hasHistory(): bool
+    {
+        return $this->bookings()->exists() || $this->verifiedBookings()->exists();
     }
 }
