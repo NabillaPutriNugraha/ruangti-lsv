@@ -49,7 +49,7 @@
             <span class="fw-semibold" style="color: #6b1d45;">
                 Jadwal Terpakai — {{ \Carbon\Carbon::parse(request('tanggal', date('Y-m-d')))->translatedFormat('d F Y') }}
             </span>
-            <a href="{{ route('mahasiswa.bookings.create') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <a href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.bookings.create') ? route('mahasiswa.bookings.create') : '#' }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
                 + Ajukan Peminjaman
             </a>
         </div>

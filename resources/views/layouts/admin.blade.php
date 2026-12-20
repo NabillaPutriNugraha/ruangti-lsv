@@ -98,9 +98,12 @@
                         <i class="bi bi-shield-check text-ruangti"></i>
                         <span class="fw-medium d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin Prodi TI' }}</span>
                     </span>
-                    <a href="#" class="btn btn-outline-ruangti btn-sm px-3">
-                        <i class="bi bi-box-arrow-right me-1"></i>Keluar
-                    </a>
+                    <form method="POST" action="{{ \Illuminate\Support\Facades\Route::has('logout') ? route('logout') : '#' }}" class="d-inline m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-ruangti btn-sm px-3">
+                            <i class="bi bi-box-arrow-right me-1"></i>Keluar
+                        </button>
+                    </form>
                 </div>
             </header>
 
