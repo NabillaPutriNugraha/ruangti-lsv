@@ -1,9 +1,48 @@
 <?php
 
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\FacilityController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+/*
+|--------------------------------------------------------------------------
+| Backend Core (Dhea) — KAN-15, KAN-16, KAN-19
+|--------------------------------------------------------------------------
+*/
+Route::get('/', fn () => redirect()->route('login'));
+
+// FR-01: Registrasi & Login (hanya untuk tamu / belum login)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// FR-02 + FR-04 + FR-05: Area mahasiswa
+Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::get('/facilities', [FacilityController::class, 'index'])->name('facilities.index');
+    Route::get('/facilities/{facility}', [FacilityController::class, 'show'])->name('facilities.show');
+    Route::get('/ketersediaan', [FacilityController::class, 'availability'])->name('availability');
+
+    // Route pengajuan (mahasiswa.bookings.*) ditambahkan Nazla di feat/backend-booking.
+});
+
+// FR-02 + FR-03 + FR-12: Area admin_prodi
+Route::middleware(['auth', 'role:admin_prodi'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.facilities.index'))->name('dashboard');
+
+    Route::patch('/facilities/{facility}/status', [AdminFacilityController::class, 'toggleStatus'])
+        ->name('facilities.toggle-status');
+    Route::resource('facilities', AdminFacilityController::class)->except('show');
+
+    Route::resource('users', AdminUserController::class)->except('show');
+
+    // Route verifikasi (admin.bookings.*) ditambahkan Nazla di feat/backend-booking.
 });
 
 Route::view('/preview-mahasiswa', 'preview.mahasiswa');
