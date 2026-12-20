@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -13,37 +13,43 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    public const ROLE_MAHASISWA = 'mahasiswa';
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    public const ROLE_ADMIN = 'admin_prodi';
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    public const ROLES = [self::ROLE_MAHASISWA, self::ROLE_ADMIN];
+
+    protected $fillable = ['name', 'nim_nip', 'email', 'password', 'role'];
+
+    protected $hidden = ['password', 'remember_token'];
+
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password' => 'hashed', // otomatis di-hash saat disimpan
         ];
+    }
+
+    /** Pengajuan yang dibuat user ini. */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    /** Pengajuan yang diverifikasi admin ini. */
+    public function verifiedBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'verified_by');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    /** Akun yang punya riwayat pengajuan/verifikasi tidak boleh dihapus (FK RESTRICT). */
+    public function hasHistory(): bool
+    {
+        return $this->bookings()->exists() || $this->verifiedBookings()->exists();
     }
 }
