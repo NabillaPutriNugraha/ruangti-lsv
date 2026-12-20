@@ -23,7 +23,8 @@
     {{-- Top Navbar Responsif Mahasiswa --}}
     <nav class="navbar navbar-expand-lg ruangti-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-ruangti" href="#">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-ruangti"
+               href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.facilities.index') ? route('mahasiswa.facilities.index') : '#' }}">
                 <span class="ruangti-brand-icon">
                     <i class="bi bi-building-check"></i>
                 </span>
@@ -42,17 +43,26 @@
             <div class="collapse navbar-collapse" id="mahasiswaNavbar">
                 <ul class="navbar-nav me-auto my-2 my-lg-0 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link @yield('nav_ruangan')" href="#">
+                        <a class="nav-link @yield('nav_ruangan') {{ request()->routeIs('mahasiswa.facilities.*') ? 'active' : '' }}"
+                           href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.facilities.index') ? route('mahasiswa.facilities.index') : '#' }}">
                             <i class="bi bi-door-open me-1"></i>Daftar Ruangan
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link @yield('nav_ajukan')" href="#">
+                        <a class="nav-link @yield('nav_availability') {{ request()->routeIs('mahasiswa.availability') ? 'active' : '' }}"
+                           href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.availability') ? route('mahasiswa.availability') : '#' }}">
+                            <i class="bi bi-calendar-check me-1"></i>Cek Ketersediaan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @yield('nav_ajukan') {{ request()->routeIs('mahasiswa.bookings.create') ? 'active' : '' }}"
+                           href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.bookings.create') ? route('mahasiswa.bookings.create') : '#' }}">
                             <i class="bi bi-calendar-plus me-1"></i>Ajukan Peminjaman
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link @yield('nav_pengajuan')" href="#">
+                        <a class="nav-link @yield('nav_pengajuan') {{ request()->routeIs('mahasiswa.bookings.index') ? 'active' : '' }}"
+                           href="{{ \Illuminate\Support\Facades\Route::has('mahasiswa.bookings.index') ? route('mahasiswa.bookings.index') : '#' }}">
                             <i class="bi bi-journal-text me-1"></i>Pengajuan Saya
                         </a>
                     </li>
@@ -63,9 +73,12 @@
                         <i class="bi bi-person-circle text-ruangti"></i>
                         <span class="fw-medium">{{ auth()->user()->name ?? 'Mahasiswa TI' }}</span>
                     </span>
-                    <a href="#" class="btn btn-outline-ruangti btn-sm px-3">
-                        <i class="bi bi-box-arrow-right me-1"></i>Keluar
-                    </a>
+                    <form method="POST" action="{{ \Illuminate\Support\Facades\Route::has('logout') ? route('logout') : '#' }}" class="d-inline m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-ruangti btn-sm px-3">
+                            <i class="bi bi-box-arrow-right me-1"></i>Keluar
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
