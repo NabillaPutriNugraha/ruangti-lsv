@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class VerificationController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $status = $request->query('status');
+
+        $bookings = Booking::with(['user', 'facility', 'verifier'])
+            ->when($status, fn ($q) => $q->where('status', $status))
+            ->latest('created_at')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.bookings.index', compact('bookings', 'status'));
+    }
+
+    public function approve(Request $request, Booking $booking): RedirectResponse
+    {
+        try {
+            DB::transaction(function () use ($request, $booking) {
+                $locked = Booking::query()
+                    ->whereKey($booking->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($locked->status !== Booking::STATUS_DIAJUKAN) {
+                    throw new \RuntimeException('Hanya pengajuan berstatus diajukan yang dapat disetujui.');
+                }
+
+                $hasConflict = BookingController::hasConflict(
+                    facilityId: (int) $locked->facility_id,
+                    startAt: (string) $locked->waktu_mulai,
+                    endAt: (string) $locked->waktu_selesai,
+                    ignoreBookingId: (int) $locked->id,
+                    lock: true,
+                );
+
+                if ($hasConflict) {
+                    throw new \RuntimeException('Jadwal bentrok dengan peminjaman yang sudah disetujui.');
+                }
+
+                $locked->update([
+                    'status' => Booking::STATUS_DISETUJUI,
+                    'verified_by' => $request->user()->id,
+                    'verified_at' => now(),
+                    'alasan_penolakan' => $request->input('alasan_penolakan'),
+                ]);
+            });
+        } catch (\RuntimeException $e) {
+            return back()->withErrors(['status' => $e->getMessage()]);
+        }
+
+        return back()->with('success', 'Pengajuan peminjaman berhasil disetujui.');
+    }
+
+    public function reject(Request $request, Booking $booking): RedirectResponse
+    {
+        $validated = $request->validate([
+            'alasan_penolakan' => ['required', 'string', 'max:500'],
+        ]);
+
+        if ($booking->status !== Booking::STATUS_DIAJUKAN) {
+            return back()->withErrors([
+                'status' => 'Hanya pengajuan berstatus diajukan yang dapat ditolak.',
+            ]);
+        }
+
+        $booking->update([
+            'status' => Booking::STATUS_DITOLAK,
+            'verified_by' => $request->user()->id,
+            'verified_at' => now(),
+            'alasan_penolakan' => $validated['alasan_penolakan'],
+        ]);
+
+        return back()->with('success', 'Pengajuan peminjaman ditolak.');
+    }
+
+    public function complete(Request $request, Booking $booking): RedirectResponse
+    {
+        if ($booking->status !== Booking::STATUS_DISETUJUI) {
+            return back()->withErrors([
+                'status' => 'Hanya peminjaman berstatus disetujui yang dapat ditandai selesai.',
+            ]);
+        }
+
+        $booking->update([
+            'status' => Booking::STATUS_SELESAI,
+            'verified_by' => $request->user()->id,
+            'verified_at' => now(),
+        ]);
+
+        return back()->with('success', 'Peminjaman ditandai selesai.');
+    }
+}
