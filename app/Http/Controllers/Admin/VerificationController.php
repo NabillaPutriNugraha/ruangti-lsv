@@ -54,7 +54,7 @@ class VerificationController extends Controller
                     'status' => Booking::STATUS_DISETUJUI,
                     'verified_by' => $request->user()->id,
                     'verified_at' => now(),
-                    'catatan_admin' => $request->input('catatan_admin'),
+                    'alasan_penolakan' => $request->input('alasan_penolakan'),
                 ]);
             });
         } catch (\RuntimeException $e) {
@@ -67,7 +67,7 @@ class VerificationController extends Controller
     public function reject(Request $request, Booking $booking): RedirectResponse
     {
         $validated = $request->validate([
-            'catatan_admin' => ['required', 'string', 'max:500'],
+            'alasan_penolakan' => ['required', 'string', 'max:500'],
         ]);
 
         if ($booking->status !== Booking::STATUS_DIAJUKAN) {
@@ -80,7 +80,7 @@ class VerificationController extends Controller
             'status' => Booking::STATUS_DITOLAK,
             'verified_by' => $request->user()->id,
             'verified_at' => now(),
-            'catatan_admin' => $validated['catatan_admin'],
+            'alasan_penolakan' => $validated['alasan_penolakan'],
         ]);
 
         return back()->with('success', 'Pengajuan peminjaman ditolak.');
