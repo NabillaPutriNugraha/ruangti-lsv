@@ -119,9 +119,7 @@
     $countDitolak = $counts['ditolak'] ?? $bookingList->where('status', 'ditolak')->count();
     $countSelesai = $counts['selesai'] ?? $bookingList->where('status', 'selesai')->count();
 
-    $indexRoute = \Illuminate\Support\Facades\Route::has('admin.bookings.index')
-        ? route('admin.bookings.index')
-        : url('/preview-admin/verifikasi');
+    $indexRoute = route('admin.bookings.index');
 
     $statusLabels = [
         'diajukan' => ['label' => 'Diajukan', 'class' => 'badge-status-diajukan', 'icon' => 'bi-hourglass-split'],
@@ -271,26 +269,11 @@
                                 $jadwalLengkap = $tanggalTampil . ', ' . $jamTampil;
 
                                 $hasSuratPdf = ($jenisKey === 'acara') && !empty($booking->surat_path);
-                                $suratUrl = '#';
-                                if ($hasSuratPdf) {
-                                    if (\Illuminate\Support\Facades\Route::has('admin.bookings.surat')) {
-                                        $suratUrl = route('admin.bookings.surat', $booking->id);
-                                    } elseif (\Illuminate\Support\Str::startsWith($booking->surat_path, ['http://', 'https://', '/'])) {
-                                        $suratUrl = $booking->surat_path;
-                                    } else {
-                                        $suratUrl = asset('storage/' . ltrim($booking->surat_path, '/'));
-                                    }
-                                }
+                                $suratUrl = $hasSuratPdf ? route('bookings.surat', $booking->id) : '#';
 
-                                $approveUrl = \Illuminate\Support\Facades\Route::has('admin.bookings.approve')
-                                    ? route('admin.bookings.approve', $booking->id)
-                                    : '#';
-                                $rejectUrl = \Illuminate\Support\Facades\Route::has('admin.bookings.reject')
-                                    ? route('admin.bookings.reject', $booking->id)
-                                    : '#';
-                                $completeUrl = \Illuminate\Support\Facades\Route::has('admin.bookings.complete')
-                                    ? route('admin.bookings.complete', $booking->id)
-                                    : '#';
+                                $approveUrl = route('admin.bookings.approve', $booking->id);
+                                $rejectUrl = route('admin.bookings.reject', $booking->id);
+                                $completeUrl = route('admin.bookings.complete', $booking->id);
 
                                 $verifierName = $booking->verifier->name ?? ($booking->verified_by_name ?? '');
                                 $verifiedAtTampil = !empty($booking->verified_at)

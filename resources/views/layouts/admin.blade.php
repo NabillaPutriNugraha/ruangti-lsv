@@ -55,18 +55,18 @@
                     Menu Utama
                 </div>
                 <nav class="nav flex-column ruangti-sidebar-nav">
-                    <a class="nav-link @yield('nav_verifikasi')"
-                       href="{{ \Illuminate\Support\Facades\Route::has('admin.bookings.index') ? route('admin.bookings.index') : url('/preview-admin/verifikasi') }}">
+                    <a class="nav-link @yield('nav_verifikasi') {{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}"
+                       href="{{ route('admin.bookings.index') }}">
                         <i class="bi bi-clipboard-check"></i>
                         <span>Antrean Verifikasi</span>
                     </a>
-                    <a class="nav-link @yield('nav_kelola_ruangan')"
-                       href="{{ \Illuminate\Support\Facades\Route::has('admin.facilities.index') ? route('admin.facilities.index') : url('/preview-admin/facilities') }}">
+                    <a class="nav-link @yield('nav_kelola_ruangan') {{ request()->routeIs('admin.facilities.*') ? 'active' : '' }}"
+                       href="{{ route('admin.facilities.index') }}">
                         <i class="bi bi-door-open"></i>
                         <span>Kelola Ruangan</span>
                     </a>
-                    <a class="nav-link @yield('nav_kelola_pengguna')"
-                       href="{{ \Illuminate\Support\Facades\Route::has('admin.users.index') ? route('admin.users.index') : url('/preview-admin/users') }}">
+                    <a class="nav-link @yield('nav_kelola_pengguna') {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+                       href="{{ route('admin.users.index') }}">
                         <i class="bi bi-people"></i>
                         <span>Kelola Pengguna</span>
                     </a>
@@ -98,7 +98,7 @@
                         <i class="bi bi-shield-check text-ruangti"></i>
                         <span class="fw-medium d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin Prodi TI' }}</span>
                     </span>
-                    <form method="POST" action="{{ \Illuminate\Support\Facades\Route::has('logout') ? route('logout') : '#' }}" class="d-inline m-0">
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
                         @csrf
                         <button type="submit" class="btn btn-outline-ruangti btn-sm px-3">
                             <i class="bi bi-box-arrow-right me-1"></i>Keluar
