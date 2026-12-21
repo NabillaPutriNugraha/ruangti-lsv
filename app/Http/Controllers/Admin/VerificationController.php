@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Facility;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,15 +15,44 @@ class VerificationController extends Controller
 {
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('search', ''));
         $status = $request->query('status');
+        $facilityId = $request->query('facility_id');
+        $tanggal = $request->query('tanggal');
 
         $bookings = Booking::with(['user', 'facility', 'verifier'])
+            ->when($search !== '', function ($q) use ($search) {
+                $keyword = '%' . $search . '%';
+                $q->where(function ($w) use ($keyword) {
+                    $w->where('nama_kegiatan', 'like', $keyword)
+                        ->orWhereHas('user', function ($u) use ($keyword) {
+                            $u->where('name', 'like', $keyword)
+                                ->orWhere('nim_nip', 'like', $keyword);
+                        });
+                });
+            })
             ->when($status, fn ($q) => $q->where('status', $status))
+            ->when($facilityId, fn ($q) => $q->where('facility_id', (int) $facilityId))
+            ->when($tanggal, fn ($q) => $q->whereDate('waktu_mulai', $tanggal))
             ->latest('created_at')
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.bookings.index', compact('bookings', 'status'));
+        $facilities = Facility::orderBy('nama')->get(['id', 'nama', 'lokasi']);
+
+        $statusTotals = Booking::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $counts = [
+            'diajukan' => (int) ($statusTotals[Booking::STATUS_DIAJUKAN] ?? 0),
+            'disetujui' => (int) ($statusTotals[Booking::STATUS_DISETUJUI] ?? 0),
+            'ditolak' => (int) ($statusTotals[Booking::STATUS_DITOLAK] ?? 0),
+            'selesai' => (int) ($statusTotals[Booking::STATUS_SELESAI] ?? 0),
+        ];
+
+        return view('admin.bookings.index', compact('bookings', 'facilities', 'counts', 'status'));
     }
 
     public function approve(Request $request, Booking $booking): RedirectResponse
@@ -54,7 +84,7 @@ class VerificationController extends Controller
                     'status' => Booking::STATUS_DISETUJUI,
                     'verified_by' => $request->user()->id,
                     'verified_at' => now(),
-                    'alasan_penolakan' => $request->input('alasan_penolakan'),
+                    'alasan_penolakan' => null,
                 ]);
             });
         } catch (\RuntimeException $e) {

@@ -26,8 +26,9 @@ class BookingController extends Controller
     {
         $facilities = Facility::where('status', 'aktif')->orderBy('nama')->get();
         $selectedFacilityId = $request->integer('facility_id') ?: null;
+        $selectedDate = $request->query('tanggal');
 
-        return view('mahasiswa.bookings.create', compact('facilities', 'selectedFacilityId'));
+        return view('mahasiswa.bookings.create', compact('facilities', 'selectedFacilityId', 'selectedDate'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -157,9 +158,9 @@ class BookingController extends Controller
     {
         $this->authorizeOwner($request, $booking);
 
-        if ($booking->status !== Booking::STATUS_DISETUJUI) {
+        if ($booking->status !== Booking::STATUS_DIAJUKAN) {
             return back()->withErrors([
-                'status' => 'Hanya pengajuan berstatus disetujui yang dapat dibatalkan.',
+                'status' => 'Hanya pengajuan berstatus diajukan yang dapat dibatalkan.',
             ]);
         }
 
@@ -169,7 +170,7 @@ class BookingController extends Controller
 
         return redirect()
             ->route('mahasiswa.bookings.index')
-            ->with('success', 'Peminjaman berhasil dibatalkan.');
+            ->with('success', 'Pengajuan peminjaman berhasil dibatalkan.');
     }
 
     private function validateBooking(Request $request, bool $isUpdate = false, ?Booking $existingBooking = null): array
@@ -180,7 +181,7 @@ class BookingController extends Controller
         return $request->validate([
             'facility_id' => ['required', 'integer', Rule::exists('facilities', 'id')],
             'jenis' => ['required', Rule::in(['kelas', 'acara'])],
-            'nama_kegiatan' => ['required', 'string', 'max:255'],
+            'nama_kegiatan' => ['required', 'string', 'max:150'],
             'waktu_mulai' => ['required', 'date'],
             'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
             'jumlah_peserta' => ['required', 'integer', 'min:1'],
