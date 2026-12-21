@@ -13,9 +13,9 @@ class DatabaseSeeder extends Seeder
     {
         // Akun DUMMY untuk pengembangan dan demo. Kata sandi semua akun: "password"
         $users = [
-            ['name' => 'Admin Prodi TI', 'nim_nip' => 'ADMIN001', 'email' => 'admin@ti.ulm.ac.id', 'role' => 'admin_prodi'],
-            ['name' => 'Mahasiswa Satu', 'nim_nip' => 'MHS001', 'email' => 'mahasiswa1@mhs.ulm.ac.id', 'role' => 'mahasiswa'],
-            ['name' => 'Mahasiswa Dua', 'nim_nip' => 'MHS002', 'email' => 'mahasiswa2@mhs.ulm.ac.id', 'role' => 'mahasiswa'],
+            ['name' => 'Admin Prodi TI', 'nim_nip' => '1000000001', 'email' => 'admin@ti.ulm.ac.id', 'role' => 'admin_prodi'],
+            ['name' => 'Mahasiswa Satu', 'nim_nip' => '2000000001', 'email' => 'mahasiswa1@mhs.ulm.ac.id', 'role' => 'mahasiswa'],
+            ['name' => 'Mahasiswa Dua', 'nim_nip' => '2000000002', 'email' => 'mahasiswa2@mhs.ulm.ac.id', 'role' => 'mahasiswa'],
         ];
 
         foreach ($users as $user) {
