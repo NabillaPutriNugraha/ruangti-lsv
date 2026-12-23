@@ -20,7 +20,7 @@ class FacilityRequest extends FormRequest
 
         return [
             'nama' => ['required', 'string', 'max:100', Rule::unique('facilities', 'nama')->ignore($facility)],
-            'lokasi' => ['required', 'string', 'max:150'],
+            'lokasi' => ['required', 'string', 'max:100'],
             'kapasitas' => ['required', 'integer', 'min:1', 'max:10000'],
             'deskripsi' => ['nullable', 'string', 'max:2000'],
             'status' => ['required', Rule::in([Facility::STATUS_AKTIF, Facility::STATUS_NONAKTIF])],
@@ -30,8 +30,18 @@ class FacilityRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'nama.required' => 'Nama ruangan wajib diisi.',
+            'nama.max' => 'Nama ruangan maksimal 100 karakter.',
             'nama.unique' => 'Nama ruangan sudah dipakai.',
-            'kapasitas.min' => 'Kapasitas harus lebih dari 0.',
+            'lokasi.required' => 'Lokasi ruangan wajib diisi.',
+            'lokasi.max' => 'Lokasi ruangan maksimal 100 karakter.',
+            'kapasitas.required' => 'Kapasitas ruangan wajib diisi.',
+            'kapasitas.integer' => 'Kapasitas ruangan harus berupa angka.',
+            'kapasitas.min' => 'Kapasitas ruangan harus minimal 1 orang.',
+            'kapasitas.max' => 'Kapasitas ruangan maksimal 10.000 orang.',
+            'deskripsi.max' => 'Deskripsi ruangan maksimal 2.000 karakter.',
+            'status.required' => 'Status ruangan wajib dipilih.',
+            'status.in' => 'Status ruangan harus bernilai aktif atau nonaktif.',
         ];
     }
 }

@@ -98,6 +98,9 @@ class VerificationController extends Controller
     {
         $validated = $request->validate([
             'alasan_penolakan' => ['required', 'string', 'max:500'],
+        ], [
+            'alasan_penolakan.required' => 'Alasan penolakan wajib diisi.',
+            'alasan_penolakan.max' => 'Alasan penolakan maksimal 500 karakter.',
         ]);
 
         if ($booking->status !== Booking::STATUS_DIAJUKAN) {
@@ -121,6 +124,12 @@ class VerificationController extends Controller
         if ($booking->status !== Booking::STATUS_DISETUJUI) {
             return back()->withErrors([
                 'status' => 'Hanya peminjaman berstatus disetujui yang dapat ditandai selesai.',
+            ]);
+        }
+
+        if ($booking->waktu_selesai && now()->lt($booking->waktu_selesai)) {
+            return back()->withErrors([
+                'status' => 'Pengajuan hanya dapat ditandai selesai setelah waktu peminjaman berakhir.',
             ]);
         }
 
