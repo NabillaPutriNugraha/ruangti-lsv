@@ -17,7 +17,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:100'],
             'nim_nip' => ['required', 'string', 'max:30', 'regex:/^[0-9]+$/', 'unique:users,nim_nip'],
-            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'email' => ['required', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ];
     }
@@ -34,9 +34,19 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nim_nip.regex' => 'NIM hanya boleh berisi angka.',
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'name.max' => 'Nama lengkap maksimal 100 karakter.',
+            'nim_nip.required' => 'NIM/NIP wajib diisi.',
+            'nim_nip.max' => 'NIM/NIP maksimal 30 karakter.',
+            'nim_nip.regex' => 'Format NIM/NIP hanya boleh berisi angka.',
             'nim_nip.unique' => 'NIM sudah terdaftar.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'email.max' => 'Email maksimal 100 karakter.',
             'email.unique' => 'Email sudah terdaftar.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
         ];
     }
 }

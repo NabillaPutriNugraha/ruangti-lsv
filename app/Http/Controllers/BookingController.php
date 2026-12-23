@@ -158,9 +158,9 @@ class BookingController extends Controller
     {
         $this->authorizeOwner($request, $booking);
 
-        if ($booking->status !== Booking::STATUS_DIAJUKAN) {
+        if (! in_array($booking->status, [Booking::STATUS_DIAJUKAN, Booking::STATUS_DISETUJUI], true)) {
             return back()->withErrors([
-                'status' => 'Hanya pengajuan berstatus diajukan yang dapat dibatalkan.',
+                'status' => 'Hanya pengajuan berstatus diajukan atau disetujui yang dapat dibatalkan.',
             ]);
         }
 
@@ -182,9 +182,24 @@ class BookingController extends Controller
             'facility_id' => ['required', 'integer', Rule::exists('facilities', 'id')],
             'jenis' => ['required', Rule::in(['kelas', 'acara'])],
             'nama_kegiatan' => ['required', 'string', 'max:150'],
-            'waktu_mulai' => ['required', 'date'],
+            'waktu_mulai' => ['required', 'date', 'after_or_equal:now'],
             'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
-            'jumlah_peserta' => ['required', 'integer', 'min:1'],
+            'jumlah_peserta' => [
+                'required',
+                'integer',
+                'min:1',
+                function (string $attribute, mixed $value, \Closure $fail) use ($request): void {
+                    $facilityId = $request->input('facility_id');
+                    if (! $facilityId || ! is_numeric($value)) {
+                        return;
+                    }
+
+                    $facility = Facility::find((int) $facilityId);
+                    if ($facility && (int) $value > (int) $facility->kapasitas) {
+                        $fail("Jumlah peserta melebihi kapasitas ruangan (maksimal {$facility->kapasitas} orang).");
+                    }
+                },
+            ],
             'surat' => [
                 $requiresPdf ? 'required' : 'nullable',
                 'file',
@@ -192,6 +207,28 @@ class BookingController extends Controller
                 'mimetypes:application/pdf',
                 'max:2048',
             ],
+        ], [
+            'facility_id.required' => 'Ruangan wajib dipilih.',
+            'facility_id.exists' => 'Ruangan yang dipilih tidak ditemukan.',
+            'jenis.required' => 'Jenis kegiatan wajib dipilih.',
+            'jenis.in' => 'Jenis kegiatan harus berupa kelas atau acara.',
+            'nama_kegiatan.required' => 'Nama kegiatan wajib diisi.',
+            'nama_kegiatan.max' => 'Nama kegiatan maksimal 150 karakter.',
+            'waktu_mulai.required' => 'Waktu mulai peminjaman wajib diisi.',
+            'waktu_mulai.date' => 'Format waktu mulai tidak valid.',
+            'waktu_mulai.after_or_equal' => 'Waktu mulai peminjaman tidak boleh di masa lampau.',
+            'waktu_selesai.required' => 'Waktu selesai peminjaman wajib diisi.',
+            'waktu_selesai.date' => 'Format waktu selesai tidak valid.',
+            'waktu_selesai.after' => 'Waktu selesai harus lebih lambat dari waktu mulai.',
+            'jumlah_peserta.required' => 'Jumlah peserta wajib diisi.',
+            'jumlah_peserta.integer' => 'Jumlah peserta harus berupa angka.',
+            'jumlah_peserta.min' => 'Jumlah peserta minimal 1 orang.',
+            'surat.required' => 'Surat permohonan (PDF) wajib diunggah untuk kegiatan jenis Acara.',
+            'surat.file' => 'Berkas surat yang diunggah tidak valid.',
+            'surat.mimes' => 'Berkas surat harus berupa file PDF yang valid.',
+            'surat.mimetypes' => 'Berkas surat harus berupa file PDF yang valid.',
+            'surat.max' => 'Ukuran file surat maksimal 2 MB.',
+            'surat.uploaded' => 'Berkas surat gagal diunggah. Pastikan ukuran file maksimal 2 MB.',
         ]);
     }
 

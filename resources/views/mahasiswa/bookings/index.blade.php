@@ -126,7 +126,9 @@
                                                    class="btn btn-outline-ruangti btn-sm">
                                                     <i class="bi bi-pencil-square me-1"></i>Ubah
                                                 </a>
+                                            @endif
 
+                                            @if (in_array($statusKey, ['diajukan', 'disetujui'], true))
                                                 <form method="POST" action="{{ route('mahasiswa.bookings.cancel', $booking) }}"
                                                       class="d-inline"
                                                       onsubmit="return confirm('Batalkan pengajuan peminjaman ini?');">
@@ -136,7 +138,9 @@
                                                         <i class="bi bi-slash-circle me-1"></i>Batalkan
                                                     </button>
                                                 </form>
+                                            @endif
 
+                                            @if ($statusKey === 'diajukan')
                                                 <form method="POST" action="{{ route('mahasiswa.bookings.destroy', $booking) }}"
                                                       class="d-inline"
                                                       onsubmit="return confirm('Hapus pengajuan ini secara permanen?');">
