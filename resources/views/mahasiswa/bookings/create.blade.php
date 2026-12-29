@@ -22,7 +22,7 @@
                     </span>
                     <div>
                         <h1 class="h5 fw-bold mb-1 ruangti-heading">Ajukan Peminjaman Ruangan</h1>
-                        <p class="small mb-0">Lengkapi formulir di bawah ini untuk mengajukan peminjaman ruangan Prodi TI FT ULM.</p>
+                        <p class="small mb-0">Lengkapi formulir di bawah ini untuk mengajukan peminjaman ruangan {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}.</p>
                     </div>
                 </div>
                 <a href="{{ route('mahasiswa.bookings.index') }}" class="btn btn-outline-ruangti btn-sm px-3 align-self-start align-self-sm-center">

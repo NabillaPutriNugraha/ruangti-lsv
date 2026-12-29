@@ -3,7 +3,7 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <h2 class="h5 fw-bold text-center mb-1">Masuk ke RuangTI</h2>
+    <h2 class="h5 fw-bold text-center mb-1">Masuk ke RuangKampus</h2>
     <p class="text-muted text-center small mb-4">
         Silakan masuk menggunakan email dan kata sandi akun Anda.
     </p>

@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Daftarkan Prodi Baru — RuangKampus')
+@section('title', 'Daftarkan Prodi Baru')
 
 @push('styles')
 <style>

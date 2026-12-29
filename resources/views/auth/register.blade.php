@@ -12,6 +12,28 @@
         @csrf
 
         <div class="mb-3">
+            <label for="prodi_id" class="form-label small fw-semibold">Program Studi</label>
+            <select
+                class="form-select @error('prodi_id') is-invalid @enderror"
+                id="prodi_id"
+                name="prodi_id"
+                required
+            >
+                <option value="" disabled {{ old('prodi_id') ? '' : 'selected' }}>-- Pilih Program Studi --</option>
+                @forelse (($prodis ?? []) as $prodi)
+                    <option value="{{ $prodi->id }}" @selected((string) old('prodi_id') === (string) $prodi->id)>
+                        {{ $prodi->nama }} — {{ $prodi->fakultas }}
+                    </option>
+                @empty
+                    <option value="" disabled>Belum ada data program studi</option>
+                @endforelse
+            </select>
+            @error('prodi_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
             <label for="name" class="form-label small fw-semibold">Nama Lengkap</label>
             <input
                 type="text"

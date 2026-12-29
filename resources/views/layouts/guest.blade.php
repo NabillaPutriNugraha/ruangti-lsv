@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'RuangTI') — Prodi TI FT ULM</title>
+    <title>@yield('title', 'RuangKampus') — RuangKampus</title>
 
     {{-- Google Fonts: Quicksand & Plus Jakarta Sans --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    {{-- Custom Styling RuangTI --}}
+    {{-- Custom Styling RuangKampus --}}
     <link href="{{ asset('css/ruangti.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
@@ -23,15 +23,14 @@
     <div class="ruangti-guest-wrapper">
         <div class="container">
             <div class="mx-auto ruangti-guest-card">
-                {{-- Identitas RuangTI --}}
+                {{-- Identitas RuangKampus --}}
                 <div class="text-center mb-4">
                     <div class="ruangti-brand-icon mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
                         <i class="bi bi-building-check"></i>
                     </div>
-                    <h1 class="h4 fw-bold mb-1 text-ruangti">RuangTI</h1>
+                    <h1 class="h4 fw-bold mb-1 text-ruangti">RuangKampus</h1>
                     <p class="text-muted small mb-0">
-                        Layanan Peminjaman Ruangan<br>
-                        Program Studi Teknologi Informasi, Fakultas Teknik ULM
+                        Layanan Peminjaman Ruangan Kampus
                     </p>
                 </div>
 
@@ -46,7 +45,7 @@
                 </div>
 
                 <p class="text-center text-muted small mt-4 mb-0">
-                    &copy; {{ date('Y') }} RuangTI &mdash; Program Studi Teknologi Informasi, Fakultas Teknik ULM
+                    &copy; {{ date('Y') }} RuangKampus &mdash; Layanan Peminjaman Ruangan Lintas Program Studi
                 </p>
             </div>
         </div>
