@@ -22,7 +22,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
-    Route::view('/register-prodi', 'auth.register-prodi');
+    Route::get('/register-prodi', [AuthController::class, 'showRegisterProdi'])->name('register-prodi');
+    Route::post('/register-prodi', [AuthController::class, 'registerProdi']);
 });
 
 // Route umum untuk pengguna yang sudah login (Logout & Unduh Surat PDF terotorisasi)

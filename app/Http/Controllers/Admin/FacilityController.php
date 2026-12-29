@@ -26,6 +26,7 @@ class FacilityController extends Controller
         ]);
 
         $facilities = Facility::query()
+            ->where('prodi_id', $request->user()->prodi_id)
             ->withCount('bookings')
             ->when($request->filled('search'), function ($q) use ($request) {
                 $keyword = '%'.$request->input('search').'%';
@@ -46,18 +47,24 @@ class FacilityController extends Controller
 
     public function store(FacilityRequest $request): RedirectResponse
     {
-        Facility::create($request->validated());
+        Facility::create($request->validated() + [
+            'prodi_id' => $request->user()->prodi_id,
+        ]);
 
         return redirect()->route('admin.facilities.index')->with('success', 'Ruangan berhasil ditambahkan.');
     }
 
-    public function edit(Facility $facility): View
+    public function edit(Request $request, Facility $facility): View
     {
+        $this->ensureSameProdi($request, $facility);
+
         return view('admin.facilities.edit', compact('facility'));
     }
 
     public function update(FacilityRequest $request, Facility $facility): RedirectResponse
     {
+        $this->ensureSameProdi($request, $facility);
+
         $facility->update($request->validated());
 
         return redirect()->route('admin.facilities.index')->with('success', 'Data ruangan berhasil diperbarui.');
@@ -66,6 +73,8 @@ class FacilityController extends Controller
     /** Tombol "Nonaktifkan" / "Aktifkan Kembali" di tabel Kelola Ruangan. */
     public function toggleStatus(Request $request, Facility $facility): RedirectResponse
     {
+        $this->ensureSameProdi($request, $facility);
+
         $data = $request->validate([
             'status' => ['required', Rule::in([Facility::STATUS_AKTIF, Facility::STATUS_NONAKTIF])],
         ]);
@@ -79,8 +88,10 @@ class FacilityController extends Controller
         return redirect()->route('admin.facilities.index')->with('success', $pesan);
     }
 
-    public function destroy(Facility $facility): RedirectResponse
+    public function destroy(Request $request, Facility $facility): RedirectResponse
     {
+        $this->ensureSameProdi($request, $facility);
+
         if ($facility->bookings()->exists()) {
             $facility->update(['status' => Facility::STATUS_NONAKTIF]);
 
@@ -91,5 +102,12 @@ class FacilityController extends Controller
         $facility->delete();
 
         return redirect()->route('admin.facilities.index')->with('success', 'Ruangan berhasil dihapus.');
+    }
+
+    private function ensureSameProdi(Request $request, Facility $facility): void
+    {
+        if ((int) $facility->prodi_id !== (int) $request->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke data ruangan program studi lain.');
+        }
     }
 }

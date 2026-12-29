@@ -19,6 +19,7 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $users = User::query()
+            ->where('prodi_id', $request->user()->prodi_id)
             ->withCount('bookings')
             ->when($request->filled('search'), fn ($q) => $q->where(function ($w) use ($request) {
                 $w->where('name', 'like', '%'.$request->input('search').'%')
@@ -40,18 +41,24 @@ class UserController extends Controller
 
     public function store(UserRequest $request): RedirectResponse
     {
-        User::create($request->validated());
+        User::create($request->validated() + [
+            'prodi_id' => $request->user()->prodi_id,
+        ]);
 
         return redirect()->route('admin.users.index')->with('success', 'Akun berhasil ditambahkan.');
     }
 
-    public function edit(User $user): View
+    public function edit(Request $request, User $user): View
     {
+        $this->ensureSameProdi($request, $user);
+
         return view('admin.users.edit', compact('user'));
     }
 
     public function update(UserRequest $request, User $user): RedirectResponse
     {
+        $this->ensureSameProdi($request, $user);
+
         $data = $request->validated();
 
         if (empty($data['password'])) {
@@ -70,6 +77,8 @@ class UserController extends Controller
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
+        $this->ensureSameProdi($request, $user);
+
         if ($user->is($request->user())) {
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
@@ -81,5 +90,12 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')->with('success', 'Akun berhasil dihapus.');
+    }
+
+    private function ensureSameProdi(Request $request, User $user): void
+    {
+        if ((int) $user->prodi_id !== (int) $request->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke data pengguna program studi lain.');
+        }
     }
 }

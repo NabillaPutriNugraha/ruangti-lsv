@@ -11,7 +11,16 @@ class FacilityRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isAdmin() ?? false;
+        if (! ($this->user()?->isAdmin() ?? false)) {
+            return false;
+        }
+
+        $facility = $this->route('facility');
+        if ($facility && (int) $facility->prodi_id !== (int) $this->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke data ruangan program studi lain.');
+        }
+
+        return true;
     }
 
     public function rules(): array
@@ -19,7 +28,14 @@ class FacilityRequest extends FormRequest
         $facility = $this->route('facility');
 
         return [
-            'nama' => ['required', 'string', 'max:100', Rule::unique('facilities', 'nama')->ignore($facility)],
+            'nama' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('facilities', 'nama')
+                    ->where('prodi_id', $this->user()->prodi_id)
+                    ->ignore($facility),
+            ],
             'lokasi' => ['required', 'string', 'max:100'],
             'kapasitas' => ['required', 'integer', 'min:1', 'max:10000'],
             'deskripsi' => ['nullable', 'string', 'max:2000'],

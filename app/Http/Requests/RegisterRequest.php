@@ -15,6 +15,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'prodi_id' => ['required', 'integer', 'exists:prodis,id'],
             'name' => ['required', 'string', 'max:100'],
             'nim_nip' => ['required', 'string', 'max:30', 'regex:/^[0-9]+$/', 'unique:users,nim_nip'],
             'email' => ['required', 'email', 'max:100', 'unique:users,email'],
@@ -25,6 +26,7 @@ class RegisterRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'prodi_id' => 'program studi',
             'name' => 'nama',
             'nim_nip' => 'NIM',
             'password' => 'kata sandi',
@@ -34,6 +36,9 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'prodi_id.required' => 'Program studi wajib dipilih.',
+            'prodi_id.integer' => 'Program studi tidak valid.',
+            'prodi_id.exists' => 'Program studi yang dipilih tidak ditemukan.',
             'name.required' => 'Nama lengkap wajib diisi.',
             'name.max' => 'Nama lengkap maksimal 100 karakter.',
             'nim_nip.required' => 'NIM/NIP wajib diisi.',

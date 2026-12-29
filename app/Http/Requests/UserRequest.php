@@ -12,7 +12,16 @@ class UserRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isAdmin() ?? false;
+        if (! ($this->user()?->isAdmin() ?? false)) {
+            return false;
+        }
+
+        $targetUser = $this->route('user');
+        if ($targetUser && (int) $targetUser->prodi_id !== (int) $this->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke data pengguna program studi lain.');
+        }
+
+        return true;
     }
 
     public function rules(): array
