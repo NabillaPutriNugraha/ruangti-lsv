@@ -125,8 +125,14 @@ class MultiTenantOnboardingAndMasterTest extends TestCase
             'password_confirmation' => 'password123',
         ]);
 
-        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertRedirect(route('admin.facilities.index'))
+            ->assertSessionHas('success', 'Program studi dan akun admin berhasil didaftarkan. Selamat datang di RuangKampus!');
         $this->assertAuthenticated();
+
+        // Pastikan banner flash sukses benar-benar tampil di HTML halaman tujuan
+        $this->get(route('admin.facilities.index'))
+            ->assertOk()
+            ->assertSee('Program studi dan akun admin berhasil didaftarkan. Selamat datang di RuangKampus!');
 
         $prodi = Prodi::where('kode', 'TS')->first();
         $this->assertNotNull($prodi);
