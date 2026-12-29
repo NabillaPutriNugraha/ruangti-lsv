@@ -99,7 +99,7 @@
         <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h2 class="h5 fw-bold mb-0 text-ruangti">Daftar Inventaris Ruangan</h2>
-                <small class="text-muted">Kelola ruangan dan laboratorium Prodi Teknologi Informasi, Fakultas Teknik ULM</small>
+                <small class="text-muted">Kelola ruangan dan laboratorium {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}, {{ auth()->user()?->prodi?->fakultas ?? 'Fakultas Teknik ULM' }}</small>
             </div>
             <a href="{{ $createRoute }}" class="btn btn-ruangti btn-sm px-3">
                 <i class="bi bi-plus-lg me-1"></i>Tambah Ruangan
