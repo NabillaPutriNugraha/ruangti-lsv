@@ -94,8 +94,12 @@
 
     <hr class="my-4">
 
-    <p class="text-center small text-muted mb-0">
+    <p class="text-center small text-muted mb-2">
         Sudah memiliki akun?
         <a href="{{ url('/login') }}" class="text-ruangti fw-semibold text-decoration-none">Masuk di sini</a>
+    </p>
+    <p class="text-center small text-muted mb-0">
+        Admin program studi baru?
+        <a href="{{ url('/register-prodi') }}" class="text-ruangti fw-semibold text-decoration-none">Daftarkan Prodi di sini</a>
     </p>
 @endsection

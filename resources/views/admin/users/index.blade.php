@@ -29,8 +29,8 @@
                 <i class="bi bi-people-fill"></i>
             </span>
             <div>
-                <h2 class="h5 fw-bold mb-1 ruangti-heading">Manajemen Pengguna RuangTI</h2>
-                <p class="small mb-0">Kelola akun Mahasiswa dan Admin Prodi Teknologi Informasi, Fakultas Teknik ULM.</p>
+                <h2 class="h5 fw-bold mb-1 ruangti-heading">Manajemen Pengguna RuangKampus</h2>
+                <p class="small mb-0">Kelola akun Mahasiswa dan Admin {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}, {{ auth()->user()?->prodi?->fakultas ?? 'Fakultas Teknik ULM' }}.</p>
             </div>
         </div>
         <a href="{{ $createRoute }}" class="btn btn-ruangti btn-sm px-4 py-2 align-self-start align-self-md-center">

@@ -142,7 +142,7 @@
             <div>
                 <h2 class="h4 fw-bold mb-1 ruangti-heading">Antrean Verifikasi Peminjaman</h2>
                 <p class="small mb-0">
-                    Tinjau pengajuan peminjaman ruangan Program Studi Teknologi Informasi, Fakultas Teknik ULM.
+                    Tinjau pengajuan peminjaman ruangan {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}, {{ auth()->user()?->prodi?->fakultas ?? 'Fakultas Teknik ULM' }}.
                 </p>
             </div>
         </div>
@@ -500,7 +500,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                             <div class="form-text small">
-                                Alasan ini akan ditampilkan pada halaman riwayat pengajuan pemohon di dalam sistem RuangTI.
+                                Alasan ini akan ditampilkan pada halaman riwayat pengajuan pemohon di dalam sistem RuangKampus.
                             </div>
                         </div>
                     </div>

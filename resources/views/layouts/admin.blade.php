@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Prodi') — RuangTI</title>
+    <title>@yield('title', 'Admin Prodi') — RuangKampus</title>
 
     {{-- Google Fonts: Quicksand & Plus Jakarta Sans --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +20,10 @@
     @stack('styles')
 </head>
 <body>
+    @php
+        $activeProdiNama = auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi';
+        $activeProdiFakultas = auth()->user()?->prodi?->fakultas ?? 'Fakultas Teknik ULM';
+    @endphp
     <div class="ruangti-admin-shell">
         {{-- Sidebar Kiri (Offcanvas pada layar HP, tetap pada desktop lg+) --}}
         <aside class="offcanvas-lg offcanvas-start ruangti-sidebar" tabindex="-1" id="adminSidebar"
@@ -30,8 +34,8 @@
                         <i class="bi bi-building-check"></i>
                     </span>
                     <div class="lh-sm">
-                        <div class="fw-bold text-ruangti">RuangTI</div>
-                        <small class="text-muted" style="font-size: 0.72rem;">Admin Prodi TI</small>
+                        <div class="fw-bold text-ruangti">RuangKampus</div>
+                        <small class="text-muted" style="font-size: 0.72rem;">Panel Admin Prodi</small>
                     </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
@@ -44,13 +48,23 @@
                     <i class="bi bi-building-check"></i>
                 </span>
                 <div class="lh-sm">
-                    <div class="fw-bold text-ruangti">RuangTI</div>
-                    <small class="text-muted" style="font-size: 0.72rem;">Admin Prodi TI FT ULM</small>
+                    <div class="fw-bold text-ruangti">RuangKampus</div>
+                    <small class="text-muted" style="font-size: 0.72rem;">Panel Admin Prodi</small>
                 </div>
             </div>
 
             {{-- Menu Sidebar Admin Prodi --}}
             <div class="offcanvas-body d-flex flex-column p-3">
+                {{-- Identitas Prodi Aktif --}}
+                <div class="p-3 rounded-4 mb-3"
+                     style="background: linear-gradient(135deg, #FFF5F9 0%, #FFE8F1 100%); border: 1px solid rgba(255, 182, 210, 0.55);">
+                    <div class="text-uppercase fw-semibold mb-1" style="font-size: 0.65rem; letter-spacing: 0.06em; color: #B32864;">
+                        <i class="bi bi-mortarboard-fill me-1"></i>Prodi Aktif
+                    </div>
+                    <div class="fw-bold small lh-sm text-ruangti">{{ $activeProdiNama }}</div>
+                    <div class="text-muted mt-1" style="font-size: 0.74rem;">{{ $activeProdiFakultas }}</div>
+                </div>
+
                 <div class="text-uppercase text-muted fw-semibold px-2 mb-2" style="font-size: 0.7rem; letter-spacing: 0.06em;">
                     Menu Utama
                 </div>
@@ -74,8 +88,9 @@
 
                 <div class="mt-auto pt-3 border-top">
                     <div class="small text-muted px-2">
-                        Program Studi Teknologi Informasi<br>
-                        Fakultas Teknik ULM
+                        <strong>RuangKampus</strong><br>
+                        {{ $activeProdiNama }}<br>
+                        {{ $activeProdiFakultas }}
                     </div>
                 </div>
             </div>
@@ -84,19 +99,24 @@
         {{-- Area Konten Utama + Topbar --}}
         <div class="ruangti-admin-main">
             <header class="ruangti-topbar d-flex align-items-center justify-content-between gap-3 sticky-top">
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
                     <button class="btn btn-outline-ruangti btn-sm d-lg-none" type="button"
                             data-bs-toggle="offcanvas" data-bs-target="#adminSidebar"
                             aria-controls="adminSidebar" aria-label="Buka menu">
                         <i class="bi bi-list fs-5"></i>
                     </button>
-                    <h1 class="h6 fw-bold mb-0">@yield('page_title', 'Panel Admin Prodi')</h1>
+                    <div class="lh-sm text-truncate">
+                        <h1 class="h6 fw-bold mb-0 text-truncate">@yield('page_title', 'Panel Admin Prodi')</h1>
+                        <small class="text-muted d-none d-md-inline" style="font-size: 0.74rem;">
+                            {{ $activeProdiNama }} &bull; {{ $activeProdiFakultas }}
+                        </small>
+                    </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
                     <span class="ruangti-user-pill">
                         <i class="bi bi-shield-check text-ruangti"></i>
-                        <span class="fw-medium d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin Prodi TI' }}</span>
+                        <span class="fw-medium d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin Prodi' }}</span>
                     </span>
                     <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
                         @csrf
@@ -116,7 +136,7 @@
 
             <footer class="ruangti-footer py-3 px-4 mt-auto bg-white">
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-                    <span>&copy; {{ date('Y') }} <strong>RuangTI</strong> &mdash; Program Studi Teknologi Informasi, Fakultas Teknik ULM</span>
+                    <span>&copy; {{ date('Y') }} <strong>RuangKampus</strong> &mdash; {{ $activeProdiNama }}, {{ $activeProdiFakultas }}</span>
                     <span class="small">Panel Admin Prodi</span>
                 </div>
             </footer>

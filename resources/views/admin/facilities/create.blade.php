@@ -24,7 +24,7 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div>
                         <h2 class="h5 fw-bold mb-0 text-ruangti">Formulir Tambah Ruangan</h2>
-                        <small class="text-muted">Tambahkan data ruangan baru ke inventaris Prodi TI FT ULM</small>
+                        <small class="text-muted">Tambahkan data ruangan baru ke inventaris {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}</small>
                     </div>
                     <a href="{{ $indexRoute }}" class="btn btn-outline-ruangti btn-sm">
                         <i class="bi bi-arrow-left me-1"></i>Kembali
