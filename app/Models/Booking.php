@@ -21,7 +21,7 @@ class Booking extends Model
     public const STATUS_SELESAI = 'selesai';
 
     protected $fillable = [
-        'user_id', 'facility_id', 'jenis', 'nama_kegiatan',
+        'prodi_id', 'user_id', 'facility_id', 'jenis', 'nama_kegiatan',
         'waktu_mulai', 'waktu_selesai', 'jumlah_peserta', 'surat_path',
         'status', 'verified_by', 'verified_at', 'alasan_penolakan',
     ];
@@ -33,6 +33,12 @@ class Booking extends Model
             'waktu_selesai' => 'datetime',
             'verified_at' => 'datetime',
         ];
+    }
+
+    /** Program studi (tenant) tempat pengajuan dibuat. */
+    public function prodi(): BelongsTo
+    {
+        return $this->belongsTo(Prodi::class);
     }
 
     /** Pemohon. */
