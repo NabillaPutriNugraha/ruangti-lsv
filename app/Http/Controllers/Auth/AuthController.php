@@ -94,7 +94,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard')
+        return redirect()->route('admin.facilities.index')
             ->with('success', 'Program studi dan akun admin berhasil didaftarkan. Selamat datang di RuangKampus!');
     }
 
