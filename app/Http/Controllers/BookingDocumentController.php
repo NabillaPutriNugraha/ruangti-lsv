@@ -12,10 +12,11 @@ class BookingDocumentController extends Controller
     public function download(Request $request, Booking $booking): StreamedResponse
     {
         $user = $request->user();
+        $isSameProdi = (int) $booking->prodi_id === (int) $user->prodi_id;
         $isOwner = (int) $booking->user_id === (int) $user->id;
         $isAdmin = in_array($user->role ?? null, ['admin_prodi', 'admin'], true);
 
-        if (! $isOwner && ! $isAdmin) {
+        if (! $isSameProdi || (! $isOwner && ! $isAdmin)) {
             abort(403, 'Anda tidak berhak mengakses surat peminjaman ini.');
         }
 
@@ -25,7 +26,8 @@ class BookingDocumentController extends Controller
 
         return Storage::disk('local')->download(
             $booking->surat_path,
-            'surat-peminjaman-' . $booking->id . '.pdf'
+            'surat-peminjaman-' . $booking->id . '.pdf',
+            ['Content-Type' => 'application/pdf']
         );
     }
 }

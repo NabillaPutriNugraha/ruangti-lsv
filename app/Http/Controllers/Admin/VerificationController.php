@@ -15,12 +15,14 @@ class VerificationController extends Controller
 {
     public function index(Request $request): View
     {
+        $prodiId = (int) $request->user()->prodi_id;
         $search = trim((string) $request->query('search', ''));
         $status = $request->query('status');
         $facilityId = $request->query('facility_id');
         $tanggal = $request->query('tanggal');
 
         $bookings = Booking::with(['user', 'facility', 'verifier'])
+            ->where('prodi_id', $prodiId)
             ->when($search !== '', function ($q) use ($search) {
                 $keyword = '%' . $search . '%';
                 $q->where(function ($w) use ($keyword) {
@@ -38,9 +40,12 @@ class VerificationController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $facilities = Facility::orderBy('nama')->get(['id', 'nama', 'lokasi']);
+        $facilities = Facility::where('prodi_id', $prodiId)
+            ->orderBy('nama')
+            ->get(['id', 'nama', 'lokasi']);
 
         $statusTotals = Booking::query()
+            ->where('prodi_id', $prodiId)
             ->selectRaw('status, COUNT(*) as total')
             ->groupBy('status')
             ->pluck('total', 'status');
@@ -57,10 +62,13 @@ class VerificationController extends Controller
 
     public function approve(Request $request, Booking $booking): RedirectResponse
     {
+        $this->ensureSameProdi($request, $booking);
+
         try {
             DB::transaction(function () use ($request, $booking) {
                 $locked = Booking::query()
                     ->whereKey($booking->id)
+                    ->where('prodi_id', $request->user()->prodi_id)
                     ->lockForUpdate()
                     ->firstOrFail();
 
@@ -74,6 +82,7 @@ class VerificationController extends Controller
                     endAt: (string) $locked->waktu_selesai,
                     ignoreBookingId: (int) $locked->id,
                     lock: true,
+                    prodiId: (int) $locked->prodi_id,
                 );
 
                 if ($hasConflict) {
@@ -96,6 +105,8 @@ class VerificationController extends Controller
 
     public function reject(Request $request, Booking $booking): RedirectResponse
     {
+        $this->ensureSameProdi($request, $booking);
+
         $validated = $request->validate([
             'alasan_penolakan' => ['required', 'string', 'max:500'],
         ], [
@@ -121,6 +132,8 @@ class VerificationController extends Controller
 
     public function complete(Request $request, Booking $booking): RedirectResponse
     {
+        $this->ensureSameProdi($request, $booking);
+
         if ($booking->status !== Booking::STATUS_DISETUJUI) {
             return back()->withErrors([
                 'status' => 'Hanya peminjaman berstatus disetujui yang dapat ditandai selesai.',
@@ -140,5 +153,12 @@ class VerificationController extends Controller
         ]);
 
         return back()->with('success', 'Peminjaman ditandai selesai.');
+    }
+
+    private function ensureSameProdi(Request $request, Booking $booking): void
+    {
+        if ((int) $booking->prodi_id !== (int) $request->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke peminjaman program studi lain.');
+        }
     }
 }

@@ -16,6 +16,7 @@ class BookingController extends Controller
     {
         $bookings = Booking::with(['facility', 'verifier'])
             ->where('user_id', $request->user()->id)
+            ->where('prodi_id', $request->user()->prodi_id)
             ->latest('waktu_mulai')
             ->paginate(10);
 
@@ -24,7 +25,10 @@ class BookingController extends Controller
 
     public function create(Request $request): View
     {
-        $facilities = Facility::where('status', 'aktif')->orderBy('nama')->get();
+        $facilities = Facility::where('prodi_id', $request->user()->prodi_id)
+            ->where('status', 'aktif')
+            ->orderBy('nama')
+            ->get();
         $selectedFacilityId = $request->integer('facility_id') ?: null;
         $selectedDate = $request->query('tanggal');
 
@@ -33,9 +37,10 @@ class BookingController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $prodiId = (int) $request->user()->prodi_id;
         $validated = $this->validateBooking($request);
 
-        $facility = Facility::findOrFail($validated['facility_id']);
+        $facility = Facility::where('prodi_id', $prodiId)->findOrFail($validated['facility_id']);
         if ($facility->status !== 'aktif') {
             return back()->withInput()->withErrors([
                 'facility_id' => 'Ruangan sedang nonaktif dan tidak dapat dipinjam.',
@@ -46,6 +51,7 @@ class BookingController extends Controller
             facilityId: (int) $validated['facility_id'],
             startAt: $validated['waktu_mulai'],
             endAt: $validated['waktu_selesai'],
+            prodiId: $prodiId,
         )) {
             return back()->withInput()->withErrors([
                 'waktu_mulai' => 'Jadwal bentrok dengan peminjaman yang sudah disetujui pada ruangan ini.',
@@ -58,6 +64,7 @@ class BookingController extends Controller
         }
 
         Booking::create([
+            'prodi_id' => $prodiId,
             'user_id' => $request->user()->id,
             'facility_id' => $validated['facility_id'],
             'jenis' => $validated['jenis'],
@@ -82,7 +89,10 @@ class BookingController extends Controller
             abort(403, 'Hanya pengajuan berstatus diajukan yang dapat diubah.');
         }
 
-        $facilities = Facility::where('status', 'aktif')->orderBy('nama')->get();
+        $facilities = Facility::where('prodi_id', $request->user()->prodi_id)
+            ->where('status', 'aktif')
+            ->orderBy('nama')
+            ->get();
 
         return view('mahasiswa.bookings.edit', compact('booking', 'facilities'));
     }
@@ -97,6 +107,7 @@ class BookingController extends Controller
             ]);
         }
 
+        $prodiId = (int) $request->user()->prodi_id;
         $validated = $this->validateBooking($request, isUpdate: true, existingBooking: $booking);
 
         if (self::hasConflict(
@@ -104,6 +115,7 @@ class BookingController extends Controller
             startAt: $validated['waktu_mulai'],
             endAt: $validated['waktu_selesai'],
             ignoreBookingId: $booking->id,
+            prodiId: $prodiId,
         )) {
             return back()->withInput()->withErrors([
                 'waktu_mulai' => 'Jadwal bentrok dengan peminjaman yang sudah disetujui pada ruangan ini.',
@@ -175,11 +187,16 @@ class BookingController extends Controller
 
     private function validateBooking(Request $request, bool $isUpdate = false, ?Booking $existingBooking = null): array
     {
+        $prodiId = (int) $request->user()->prodi_id;
         $requiresPdf = $request->input('jenis') === 'acara'
             && (! $isUpdate || ! $existingBooking?->surat_path);
 
         return $request->validate([
-            'facility_id' => ['required', 'integer', Rule::exists('facilities', 'id')],
+            'facility_id' => [
+                'required',
+                'integer',
+                Rule::exists('facilities', 'id')->where('prodi_id', $prodiId),
+            ],
             'jenis' => ['required', Rule::in(['kelas', 'acara'])],
             'nama_kegiatan' => ['required', 'string', 'max:150'],
             'waktu_mulai' => ['required', 'date', 'after_or_equal:now'],
@@ -188,13 +205,13 @@ class BookingController extends Controller
                 'required',
                 'integer',
                 'min:1',
-                function (string $attribute, mixed $value, \Closure $fail) use ($request): void {
+                function (string $attribute, mixed $value, \Closure $fail) use ($request, $prodiId): void {
                     $facilityId = $request->input('facility_id');
                     if (! $facilityId || ! is_numeric($value)) {
                         return;
                     }
 
-                    $facility = Facility::find((int) $facilityId);
+                    $facility = Facility::where('prodi_id', $prodiId)->find((int) $facilityId);
                     if ($facility && (int) $value > (int) $facility->kapasitas) {
                         $fail("Jumlah peserta melebihi kapasitas ruangan (maksimal {$facility->kapasitas} orang).");
                     }
@@ -209,7 +226,7 @@ class BookingController extends Controller
             ],
         ], [
             'facility_id.required' => 'Ruangan wajib dipilih.',
-            'facility_id.exists' => 'Ruangan yang dipilih tidak ditemukan.',
+            'facility_id.exists' => 'Ruangan yang dipilih tidak ditemukan pada program studi Anda.',
             'jenis.required' => 'Jenis kegiatan wajib dipilih.',
             'jenis.in' => 'Jenis kegiatan harus berupa kelas atau acara.',
             'nama_kegiatan.required' => 'Nama kegiatan wajib diisi.',
@@ -238,8 +255,10 @@ class BookingController extends Controller
         string $endAt,
         ?int $ignoreBookingId = null,
         bool $lock = false,
+        ?int $prodiId = null,
     ): bool {
         return Booking::query()
+            ->when($prodiId, fn ($q) => $q->where('prodi_id', $prodiId))
             ->where('facility_id', $facilityId)
             ->where('status', Booking::STATUS_DISETUJUI)
             ->when($ignoreBookingId, fn ($q) => $q->where('id', '!=', $ignoreBookingId))
@@ -251,7 +270,10 @@ class BookingController extends Controller
 
     private function authorizeOwner(Request $request, Booking $booking): void
     {
-        if ((int) $booking->user_id !== (int) $request->user()->id) {
+        if (
+            (int) $booking->user_id !== (int) $request->user()->id
+            || (int) $booking->prodi_id !== (int) $request->user()->prodi_id
+        ) {
             abort(403, 'Anda tidak berhak mengakses pengajuan ini.');
         }
     }
