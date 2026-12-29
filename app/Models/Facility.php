@@ -6,6 +6,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
@@ -17,11 +18,17 @@ class Facility extends Model
 
     public const STATUS_NONAKTIF = 'nonaktif';
 
-    protected $fillable = ['nama', 'lokasi', 'kapasitas', 'deskripsi', 'status'];
+    protected $fillable = ['prodi_id', 'nama', 'lokasi', 'kapasitas', 'deskripsi', 'status'];
 
     protected function casts(): array
     {
         return ['kapasitas' => 'integer'];
+    }
+
+    /** Program studi (tenant) pemilik ruangan. */
+    public function prodi(): BelongsTo
+    {
+        return $this->belongsTo(Prodi::class);
     }
 
     /** Seluruh riwayat pengajuan untuk ruangan ini. */

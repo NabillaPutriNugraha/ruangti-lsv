@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -19,7 +20,7 @@ class User extends Authenticatable
 
     public const ROLES = [self::ROLE_MAHASISWA, self::ROLE_ADMIN];
 
-    protected $fillable = ['name', 'nim_nip', 'email', 'password', 'role'];
+    protected $fillable = ['prodi_id', 'name', 'nim_nip', 'email', 'password', 'role'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -28,6 +29,12 @@ class User extends Authenticatable
         return [
             'password' => 'hashed', // otomatis di-hash saat disimpan
         ];
+    }
+
+    /** Program studi (tenant) tempat user terdaftar. */
+    public function prodi(): BelongsTo
+    {
+        return $this->belongsTo(Prodi::class);
     }
 
     /** Pengajuan yang dibuat user ini. */
