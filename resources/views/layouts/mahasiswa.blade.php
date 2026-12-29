@@ -28,15 +28,15 @@
     {{-- Top Navbar Responsif Mahasiswa --}}
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg ruangti-navbar">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-ruangti"
+            <div class="container-xl">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-ruangti flex-shrink-0 me-3"
                    href="{{ route('mahasiswa.facilities.index') }}">
                     <span class="ruangti-brand-icon">
                         <i class="bi bi-building-check"></i>
                     </span>
                     <span class="d-flex flex-column lh-sm">
                         <span>RuangKampus</span>
-                        <small class="fw-normal text-muted" style="font-size: 0.7rem;">Layanan Peminjaman Ruangan</small>
+                        <small class="fw-normal text-muted" style="font-size: 0.68rem;">Peminjaman Ruangan</small>
                     </span>
                 </a>
 
@@ -47,7 +47,7 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="mahasiswaNavbar">
-                    <ul class="navbar-nav me-auto my-2 my-lg-0 gap-lg-1">
+                    <ul class="navbar-nav me-auto my-2 my-lg-0 gap-1 align-items-lg-center">
                         <li class="nav-item">
                             <a class="nav-link @yield('nav_ruangan') {{ request()->routeIs('mahasiswa.facilities.*') ? 'active' : '' }}"
                                href="{{ route('mahasiswa.facilities.index') }}">
@@ -74,14 +74,14 @@
                         </li>
                     </ul>
 
-                    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pt-2 pt-lg-0 border-top border-lg-0">
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 pt-2 pt-lg-0 border-top border-lg-0 flex-shrink-0 ms-lg-2">
                         <span class="ruangti-user-pill">
-                            <i class="bi bi-person-circle text-ruangti"></i>
-                            <span class="fw-medium">{{ auth()->user()->name ?? 'Mahasiswa' }}</span>
+                            <i class="bi bi-person-circle text-ruangti flex-shrink-0"></i>
+                            <span class="fw-medium ruangti-user-name">{{ auth()->user()->name ?? 'Mahasiswa' }}</span>
                         </span>
-                        <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
+                        <form method="POST" action="{{ route('logout') }}" class="d-inline m-0 flex-shrink-0">
                             @csrf
-                            <button type="submit" class="btn btn-outline-ruangti btn-sm px-3">
+                            <button type="submit" class="btn btn-outline-ruangti btn-sm px-3 text-nowrap">
                                 <i class="bi bi-box-arrow-right me-1"></i>Keluar
                             </button>
                         </form>
@@ -93,7 +93,7 @@
         {{-- Badge Identitas Prodi Aktif --}}
         <div class="py-1 border-bottom"
              style="background: linear-gradient(90deg, #FFF5F9 0%, #FFEBF3 100%); border-color: rgba(255, 182, 210, 0.45) !important;">
-            <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+            <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2 small">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <span class="badge-pastel badge-pastel-mahasiswa py-1 px-2" style="font-size: 0.72rem;">
                         <i class="bi bi-mortarboard-fill"></i>Prodi Aktif

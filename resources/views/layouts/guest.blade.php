@@ -45,7 +45,7 @@
                 </div>
 
                 <p class="text-center text-muted small mt-4 mb-0">
-                    &copy; {{ date('Y') }} RuangKampus &mdash; Layanan Peminjaman Ruangan Lintas Program Studi
+                    &copy; {{ date('Y') }} RuangKampus &mdash; Layanan Peminjaman Ruangan Kampus
                 </p>
             </div>
         </div>
