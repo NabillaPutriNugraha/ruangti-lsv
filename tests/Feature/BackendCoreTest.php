@@ -23,7 +23,14 @@ class BackendCoreTest extends TestCase
 
     public function test_register_selalu_mahasiswa_dan_password_di_hash(): void
     {
+        $prodi = \App\Models\Prodi::create([
+            'nama' => 'Program Studi Teknologi Informasi',
+            'fakultas' => 'Fakultas Teknik ULM',
+            'kode' => 'TI',
+        ]);
+
         $this->post('/register', [
+            'prodi_id' => $prodi->id,
             'name' => 'Budi', 'nim_nip' => '2410817220099', 'email' => 'budi@mhs.ulm.ac.id',
             'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
             'role' => 'admin_prodi', // dicoba disusupkan, harus diabaikan
@@ -38,8 +45,9 @@ class BackendCoreTest extends TestCase
 
     public function test_register_tolak_nim_dan_email_duplikat(): void
     {
-        User::factory()->create(['nim_nip' => '111', 'email' => 'a@x.id']);
+        $existing = User::factory()->create(['nim_nip' => '111', 'email' => 'a@x.id']);
         $this->post('/register', [
+            'prodi_id' => $existing->prodi_id,
             'name' => 'X', 'nim_nip' => '111', 'email' => 'a@x.id',
             'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
         ])->assertSessionHasErrors(['nim_nip', 'email']);

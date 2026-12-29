@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Prodi;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -17,6 +18,10 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'prodi_id' => fn () => Prodi::firstOrCreate(
+                ['kode' => 'TI'],
+                ['nama' => 'Program Studi Teknologi Informasi', 'fakultas' => 'Fakultas Teknik ULM']
+            )->id,
             'name' => fake()->name(),
             'nim_nip' => fake()->unique()->numerify('##########'),
             'email' => fake()->unique()->safeEmail(),

@@ -24,7 +24,10 @@ class FacilityController extends Controller
             'status' => ['nullable', 'in:aktif,nonaktif'],
         ]);
 
+        $prodiId = (int) $request->user()->prodi_id;
+
         $facilities = Facility::query()
+            ->where('prodi_id', $prodiId)
             ->when($request->filled('search'), function ($q) use ($request) {
                 $keyword = '%'.$request->input('search').'%';
                 $q->where(fn ($w) => $w->where('nama', 'like', $keyword)->orWhere('lokasi', 'like', $keyword));
@@ -37,8 +40,12 @@ class FacilityController extends Controller
         return view('mahasiswa.facilities.index', compact('facilities'));
     }
 
-    public function show(Facility $facility): View
+    public function show(Request $request, Facility $facility): View
     {
+        if ((int) $facility->prodi_id !== (int) $request->user()->prodi_id) {
+            abort(403, 'Anda tidak memiliki akses ke ruangan program studi lain.');
+        }
+
         return view('mahasiswa.facilities.show', compact('facility'));
     }
 
@@ -48,6 +55,15 @@ class FacilityController extends Controller
      */
     public function availability(Request $request): View
     {
+        $prodiId = (int) $request->user()->prodi_id;
+
+        if ($request->filled('facility_id') && is_numeric($request->input('facility_id'))) {
+            $requestedFacility = Facility::find((int) $request->input('facility_id'));
+            if ($requestedFacility && (int) $requestedFacility->prodi_id !== $prodiId) {
+                abort(403, 'Anda tidak memiliki akses ke ruangan program studi lain.');
+            }
+        }
+
         $request->validate([
             'tanggal' => ['nullable', 'date_format:Y-m-d'],
             'facility_id' => ['nullable', 'integer', 'exists:facilities,id'],
@@ -59,14 +75,18 @@ class FacilityController extends Controller
         $awal = $tanggal->copy()->startOfDay();
         $akhir = $awal->copy()->addDay();
 
-        $facilities = Facility::aktif()->orderBy('nama')->get(['id', 'nama', 'lokasi']);
+        $facilities = Facility::aktif()
+            ->where('prodi_id', $prodiId)
+            ->orderBy('nama')
+            ->get(['id', 'nama', 'lokasi']);
 
         $schedules = Booking::query()
             ->with('facility:id,nama,lokasi')
+            ->where('prodi_id', $prodiId)
             ->where('status', Booking::STATUS_DISETUJUI)
             ->where('waktu_mulai', '<', $akhir)
             ->where('waktu_selesai', '>', $awal)
-            ->when($request->filled('facility_id'), fn ($q) => $q->where('facility_id', $request->input('facility_id')))
+            ->when($request->filled('facility_id'), fn ($q) => $q->where('facility_id', (int) $request->input('facility_id')))
             ->orderBy('waktu_mulai')
             ->get()
             // Sesuaikan nama field dengan yang dipakai view availability.
