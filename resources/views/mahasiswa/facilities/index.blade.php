@@ -8,7 +8,7 @@
         <div>
             <h1 class="h4 fw-bold mb-1">Daftar Ruangan</h1>
             <p class="text-muted small mb-0">
-                Eksplorasi ruangan Program Studi Teknologi Informasi, Fakultas Teknik ULM.
+                Eksplorasi ruangan {{ auth()->user()?->prodi?->nama ?? 'Program Studi Teknologi Informasi' }}, {{ auth()->user()?->prodi?->fakultas ?? 'Fakultas Teknik ULM' }}.
             </p>
         </div>
     </div>
